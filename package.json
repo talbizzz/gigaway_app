@@ -6,6 +6,7 @@
     "start": "expo start",
     "start:development": "cp .env.development .env && expo start",
     "start:production": "cp .env.production .env && expo start --no-dev --minify",
+    "generate-assets": "python3 tools/generateAssets.py && npx prettier --write app/core/components/ThemeSVG.tsx",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web"
@@ -15,11 +16,14 @@
     "expo-status-bar": "~2.2.3",
     "firebase": "^11.10.0",
     "react": "19.0.0",
-    "react-native": "0.79.5"
+    "react-native": "0.79.5",
+    "react-native-svg": "15.11.2"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
+    "@svgr/core": "^8.1.0",
     "@types/react": "~19.0.10",
+    "react-native-svg-transformer": "^1.5.1",
     "typescript": "~5.8.3"
   },
   "private": true

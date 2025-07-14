@@ -1,0 +1,11 @@
+<!-- 
+The <Svg> component takes as a minimum three props: height, width, and viewBox. 
+The height and width prop are self-explanatory. 
+The viewBox prop describes how your SVG will be positioned in space. 
+Primary color placeholder #fff
+Secondary color placeholder #f00
+-->
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8 5L15 12L8 19" stroke="#f00" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" />
+</svg>
