@@ -1,17 +1,16 @@
-import React from 'react';
-import { SvgProps } from 'react-native-svg';
-import { View, StyleSheet, ViewStyle } from 'react-native';
-import { ThemeSVG, ThemeSVGProps } from './ThemeSVG';
-import { IconName, getIconComponent } from '../utils/iconUtils';
+import React from "react";
+import { StyleSheet, View, ViewStyle } from "react-native";
+import { IconName, getIconComponent } from "../utils/iconUtils";
+import { ThemeSVG, ThemeSVGProps } from "./ThemeSVG";
 
-export interface IconProps extends Omit<ThemeSVGProps, 'SvgComponent'> {
+export interface IconProps extends Omit<ThemeSVGProps, "SvgComponent"> {
   name: IconName;
   size?: number; // Convenience prop for setting both width and height
   containerStyle?: ViewStyle;
   badge?: boolean;
   badgeColor?: string;
   badgeSize?: number;
-  badgePosition?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
+  badgePosition?: "top-right" | "top-left" | "bottom-right" | "bottom-left";
 }
 
 export const Icon: React.FC<IconProps> = ({
@@ -21,9 +20,9 @@ export const Icon: React.FC<IconProps> = ({
   height,
   containerStyle,
   badge = false,
-  badgeColor = '#ff4444',
+  badgeColor = "#ff4444",
   badgeSize = 8,
-  badgePosition = 'top-right',
+  badgePosition = "top-right",
   ...props
 }) => {
   const SvgComponent = getIconComponent(name);
@@ -32,7 +31,7 @@ export const Icon: React.FC<IconProps> = ({
 
   const getBadgeStyle = () => {
     const baseStyle = {
-      position: 'absolute' as const,
+      position: "absolute" as const,
       width: badgeSize,
       height: badgeSize,
       backgroundColor: badgeColor,
@@ -40,13 +39,13 @@ export const Icon: React.FC<IconProps> = ({
     };
 
     switch (badgePosition) {
-      case 'top-right':
+      case "top-right":
         return { ...baseStyle, top: 0, right: 0 };
-      case 'top-left':
+      case "top-left":
         return { ...baseStyle, top: 0, left: 0 };
-      case 'bottom-right':
+      case "bottom-right":
         return { ...baseStyle, bottom: 0, right: 0 };
-      case 'bottom-left':
+      case "bottom-left":
         return { ...baseStyle, bottom: 0, left: 0 };
       default:
         return { ...baseStyle, top: 0, right: 0 };
@@ -68,7 +67,7 @@ export const Icon: React.FC<IconProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    position: 'relative',
+    position: "relative",
   },
 });
 

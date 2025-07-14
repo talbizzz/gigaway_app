@@ -13,6 +13,7 @@ This project includes a flexible SVG icon system that allows you to easily use S
 ## Setup
 
 The system is already configured with:
+
 - `react-native-svg` for SVG rendering
 - `react-native-svg-transformer` for importing SVG files as components
 - Metro config for SVG transformation
@@ -30,11 +31,11 @@ import { StarIcon } from './assets/svgs';
 <ThemeSVG SvgComponent={StarIcon} width={24} />
 
 // With custom colors
-<ThemeSVG 
-  SvgComponent={StarIcon} 
-  primaryColor="#ff4444" 
+<ThemeSVG
+  SvgComponent={StarIcon}
+  primaryColor="#ff4444"
   secondaryColor="#ffaaaa"
-  width={32} 
+  width={32}
 />
 ```
 
@@ -55,6 +56,7 @@ import { StarIcon } from './assets/svgs';
 3. Use `currentColor` for primary color and `var(--secondary-color, #666666)` for secondary color in your SVG
 
 Example SVG structure:
+
 ```svg
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
   <path d="..." fill="currentColor"/>
@@ -67,12 +69,12 @@ Example SVG structure:
 Use the built-in theme system for consistent colors:
 
 ```tsx
-import { useTheme, useThemedSVGProps } from './hooks/useTheme';
+import { useTheme, useThemedSVGProps } from "./hooks/useTheme";
 
 const theme = useTheme(false); // false for light mode, true for dark mode
-const svgProps = useThemedSVGProps(theme, 'primary');
+const svgProps = useThemedSVGProps(theme, "primary");
 
-<ThemeSVG SvgComponent={StarIcon} {...svgProps} width={32} />
+<ThemeSVG SvgComponent={StarIcon} {...svgProps} width={32} />;
 ```
 
 ## File Structure

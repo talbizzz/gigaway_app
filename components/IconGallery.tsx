@@ -1,15 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
   Alert,
-} from 'react-native';
-import { Icon } from './Icon';
-import { getAllIcons, getAvailableCategories, getIconsByCategory } from '../utils/iconUtils';
-import { useTheme } from '../hooks/useTheme';
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { useTheme } from "../hooks/useTheme";
+import {
+  getAllIcons,
+  getAvailableCategories,
+  getIconsByCategory,
+} from "../utils/iconUtils";
+import { Icon } from "./Icon";
 
 export interface IconGalleryProps {
   isDarkMode?: boolean;
@@ -24,9 +28,9 @@ export const IconGallery: React.FC<IconGalleryProps> = ({
 }) => {
   const theme = useTheme(isDarkMode);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  
+
   const categories = getAvailableCategories();
-  const icons = selectedCategory 
+  const icons = selectedCategory
     ? getIconsByCategory(selectedCategory)
     : getAllIcons();
 
@@ -34,7 +38,7 @@ export const IconGallery: React.FC<IconGalleryProps> = ({
     if (onIconSelect) {
       onIconSelect(iconName);
     } else {
-      Alert.alert('Icon Selected', `Selected: ${iconName}`);
+      Alert.alert("Icon Selected", `Selected: ${iconName}`);
     }
   };
 
@@ -46,33 +50,49 @@ export const IconGallery: React.FC<IconGalleryProps> = ({
         <TouchableOpacity
           style={[
             styles.categoryButton,
-            { backgroundColor: selectedCategory === null ? theme.primary : theme.background },
+            {
+              backgroundColor:
+                selectedCategory === null ? theme.primary : theme.background,
+            },
           ]}
           onPress={() => setSelectedCategory(null)}
         >
           <Text
             style={[
               styles.categoryText,
-              { color: selectedCategory === null ? theme.background : theme.text },
+              {
+                color:
+                  selectedCategory === null ? theme.background : theme.text,
+              },
             ]}
           >
             All
           </Text>
         </TouchableOpacity>
-        
+
         {categories.map((category) => (
           <TouchableOpacity
             key={category}
             style={[
               styles.categoryButton,
-              { backgroundColor: selectedCategory === category ? theme.primary : theme.background },
+              {
+                backgroundColor:
+                  selectedCategory === category
+                    ? theme.primary
+                    : theme.background,
+              },
             ]}
             onPress={() => setSelectedCategory(category)}
           >
             <Text
               style={[
                 styles.categoryText,
-                { color: selectedCategory === category ? theme.background : theme.text },
+                {
+                  color:
+                    selectedCategory === category
+                      ? theme.background
+                      : theme.text,
+                },
               ]}
             >
               {category}
@@ -84,11 +104,13 @@ export const IconGallery: React.FC<IconGalleryProps> = ({
   };
 
   return (
-    <ScrollView style={[styles.container, { backgroundColor: theme.background }]}>
+    <ScrollView
+      style={[styles.container, { backgroundColor: theme.background }]}
+    >
       <Text style={[styles.title, { color: theme.text }]}>Icon Gallery</Text>
-      
+
       {renderCategoryFilter()}
-      
+
       <View style={styles.grid}>
         {icons.map((icon) => (
           <TouchableOpacity
@@ -119,13 +141,13 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 24,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 16,
-    textAlign: 'center',
+    textAlign: "center",
   },
   categoryContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     marginBottom: 16,
     gap: 8,
   },
@@ -134,20 +156,20 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: "#ddd",
   },
   categoryText: {
     fontSize: 12,
-    fontWeight: '500',
-    textTransform: 'capitalize',
+    fontWeight: "500",
+    textTransform: "capitalize",
   },
   grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-around',
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-around",
   },
   iconItem: {
-    alignItems: 'center',
+    alignItems: "center",
     padding: 16,
     margin: 8,
     borderRadius: 8,
@@ -157,7 +179,7 @@ const styles = StyleSheet.create({
   iconName: {
     fontSize: 10,
     marginTop: 8,
-    textAlign: 'center',
+    textAlign: "center",
   },
 });
 

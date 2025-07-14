@@ -1,6 +1,6 @@
-import React, { cloneElement } from 'react';
-import { SvgProps } from 'react-native-svg';
-import { View, StyleSheet } from 'react-native';
+import React from "react";
+import { StyleSheet, View } from "react-native";
+import { SvgProps } from "react-native-svg";
 
 export interface ThemeSVGProps {
   SvgComponent: React.FC<SvgProps>;
@@ -14,8 +14,8 @@ export interface ThemeSVGProps {
 
 export const ThemeSVG: React.FC<ThemeSVGProps> = ({
   SvgComponent,
-  primaryColor = '#000000',
-  secondaryColor = '#666666',
+  primaryColor = "#000000",
+  secondaryColor = "#666666",
   width = 24,
   height,
   style,
@@ -33,8 +33,8 @@ export const ThemeSVG: React.FC<ThemeSVGProps> = ({
     style: [
       {
         // CSS custom properties for advanced SVG color theming
-        '--primary-color': primaryColor,
-        '--secondary-color': secondaryColor,
+        "--primary-color": primaryColor,
+        "--secondary-color": secondaryColor,
       } as any,
       style,
     ],
@@ -51,8 +51,8 @@ export const ThemeSVG: React.FC<ThemeSVGProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
 

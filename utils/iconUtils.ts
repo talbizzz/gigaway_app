@@ -1,8 +1,8 @@
-import { SvgProps } from 'react-native-svg';
-import React from 'react';
+import React from "react";
+import { SvgProps } from "react-native-svg";
 
 // Import all SVG icons
-import * as SVGIcons from '../assets/svgs';
+import * as SVGIcons from "../assets/svgs";
 
 export type IconName = keyof typeof SVGIcons;
 
@@ -16,22 +16,22 @@ export interface IconMapItem {
 // Create a map of all available icons
 export const iconMap: Record<IconName, IconMapItem> = {
   StarIcon: {
-    name: 'StarIcon',
+    name: "StarIcon",
     component: SVGIcons.StarIcon,
-    displayName: 'Star',
-    category: 'general',
+    displayName: "Star",
+    category: "general",
   },
   HeartIcon: {
-    name: 'HeartIcon',
+    name: "HeartIcon",
     component: SVGIcons.HeartIcon,
-    displayName: 'Heart',
-    category: 'general',
+    displayName: "Heart",
+    category: "general",
   },
   MenuIcon: {
-    name: 'MenuIcon',
+    name: "MenuIcon",
     component: SVGIcons.MenuIcon,
-    displayName: 'Menu',
-    category: 'navigation',
+    displayName: "Menu",
+    category: "navigation",
   },
 };
 
@@ -48,12 +48,14 @@ export const getAllIcons = (): IconMapItem[] => {
 };
 
 export const getIconsByCategory = (category: string): IconMapItem[] => {
-  return Object.values(iconMap).filter(icon => icon.category === category);
+  return Object.values(iconMap).filter((icon) => icon.category === category);
 };
 
 export const getAvailableCategories = (): string[] => {
   const categories = Object.values(iconMap)
-    .map(icon => icon.category)
-    .filter((category, index, array) => category && array.indexOf(category) === index);
+    .map((icon) => icon.category)
+    .filter(
+      (category, index, array) => category && array.indexOf(category) === index
+    );
   return categories as string[];
 };
