@@ -1,24 +1,20 @@
-import { View } from "react-native";
-import { ThemeSVG } from "./core/components/ThemeSVG";
+import { NavigationContainer } from "@react-navigation/native";
+import { StatusBar } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { AppStack } from "./navigation/AppStack";
+import { sharedStyles } from "./styles/sharedStyles";
 
 export default function App() {
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "#f0f0f0",
-      }}
-    >
-      <ThemeSVG
-        name="ArrowRight"
-        width={100}
-        height={100}
-        primaryColor="blue"
-        secondaryColor="red"
-      />
-      <ThemeSVG name="ArrowRight" width={100} height={100} primaryColor="red" />
-    </View>
+    <GestureHandlerRootView style={sharedStyles.flex1}>
+      <NavigationContainer>
+        <StatusBar
+          barStyle={"dark-content"}
+          translucent
+          backgroundColor={"transparent"}
+        />
+        <AppStack />
+      </NavigationContainer>
+    </GestureHandlerRootView>
   );
 }
