@@ -20,19 +20,21 @@ print(fileList)
 
 
 for fileName in sorted(fileList):
-    if ".png" in fileName:
-        output = output + " | '" + fileName.replace(".png", "") + "'"
+    if ".png" in fileName or ".jpg" in fileName:
+        extensionToRemove = ".png" if ".png" in fileName else ".jpg"
+        output = output + " | '" + fileName.replace(extensionToRemove, "") + "'"
 
 output = (
     output +
     ";export const assets: { [name in AssetName]: ImageSourcePropType } = {"
 )
 for fileName in sorted(fileList):
-    if ".png" in fileName:
+    if ".png" in fileName or ".jpg" in fileName:
+        extensionToRemove = ".png" if ".png" in fileName else ".jpg"
         output = (
             output
             + " '"
-            + fileName.replace(".png", "")
+            + fileName.replace(extensionToRemove, "")
             + "': require('../../assets/images/"
             + fileName
             + "'),"

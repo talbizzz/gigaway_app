@@ -12,21 +12,21 @@ export interface ExtendedTheme {
     black: string;
     white: string;
     success: string;
-    lightRed: string;
+    error?: string;
   };
   fontStyles: TextStyles;
 }
 
 const {
   primary,
-  light,
-  medium,
   dark,
   background,
   black,
   white,
   success,
-  lightRed,
+  light,
+  medium,
+  error,
 } = colors;
 
 export const useStyles = () => {
@@ -41,7 +41,7 @@ export const useStyles = () => {
       black: black,
       white: white,
       success: success,
-      lightRed: lightRed,
+      error: error,
     },
     fontStyles: {
       h1: {

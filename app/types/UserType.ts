@@ -2,14 +2,15 @@ export type User = {
   id: string;
   type: "artist" | "business";
   personalInfo: {
-    firstName: string;
-    lastName: string;
+    name: string;
+    familyName: string;
     email: string;
+    profession?: string;
     phoneNumber?: string;
-    dateOfBirth?: string; // ISO date string
+    birthday?: string; // ISO date string
     location?: Location;
   };
-  profileDetails: {
+  profileDetails?: {
     profilePictureUrl?: string;
     bio?: string;
     websiteUrl?: string;
@@ -20,13 +21,24 @@ export type User = {
       linkedin?: string;
     };
   };
+  flags?: {
+    personalInfoCompleted?: boolean;
+    profileDetailsCompleted?: boolean;
+  };
+  linkedIds?: {
+    postIds?: string[]; // Array of post IDs
+    gigIds?: string[]; // Array of event IDs
+    folowingIds?: string[]; // Array of user IDs that this user is following
+    followersIds?: string[]; // Array of user IDs that are following this user
+  };
+  availabilityFlags?: AvailabilityFlags;
+};
+
+export type AvailabilityFlags = {
+  isAvailableForCoffee?: boolean;
+  isAvailableForAccomodationSharing?: boolean;
 };
 
 export type Location = {
-  address: string;
-  number: string;
   city: string;
-  state: string;
-  country: string;
-  postalCode: string;
 };

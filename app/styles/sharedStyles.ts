@@ -1,16 +1,23 @@
 import { StyleSheet } from "react-native";
-import { hexWithOpacity } from "../core/utils/helpers";
-import { medium } from "./colors";
 
 export const sharedStyles = StyleSheet.create({
   flex1: {
     flex: 1,
   },
-  cardShadowSoft: {
-    shadowColor: "#000",
-    boxShadow: "0px 1px 8px 0px rgba(100, 120, 124, 0.2)",
+  flexStart: {
+    flex: 1,
+    justifyContent: "flex-start",
   },
-  cardShadowStrong: {
+  flexEnd: {
+    flex: 1,
+    justifyContent: "flex-end",
+  },
+  flexCenter: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  shadow: {
     shadowColor: "#000",
     boxShadow: "2px 4px 10px 3px rgba(100, 120, 124, 0.2)",
   },
@@ -27,16 +34,13 @@ export const sharedStyles = StyleSheet.create({
     opacity: 0.5,
   },
   dividerView: {
-    height: 2,
-    marginTop: 10,
-    marginBottom: 10,
-    width: "100%",
-    backgroundColor: hexWithOpacity(medium, 0.1),
+    height: 1,
+    marginVertical: 20,
+    // marginHorizontal: 20,
   },
   noMarginDividerView: {
     height: 2,
     width: "100%",
-    backgroundColor: hexWithOpacity(medium, 0.1),
   },
   row: {
     flexDirection: "row",
@@ -49,5 +53,26 @@ export const sharedStyles = StyleSheet.create({
   },
   textItalic: {
     fontStyle: "italic",
+  },
+  textCenter: {
+    textAlign: "center",
+  },
+  textUnderlined: {
+    textDecorationLine: "underline",
+  },
+  gap10: {
+    gap: 10,
+  },
+  gap20: {
+    gap: 20,
+  },
+  horizontalView: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: 10,
+  },
+  marginHorizontal20: {
+    marginHorizontal: 20,
   },
 });

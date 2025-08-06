@@ -1,4 +1,7 @@
-import { initializeApp } from "firebase/app";
+// firebaseConfig.ts
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getApp, getApps, initializeApp } from "firebase/app";
+import { getReactNativePersistence, initializeAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getFunctions } from "firebase/functions";
 
@@ -12,8 +15,22 @@ const firebaseConfig = {
   measurementId: process.env.EXPO_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-console.log("Firebase Config:", firebaseConfig);
-console.log("Environment:", process.env.EXPO_PUBLIC_ENV);
-const app = initializeApp(firebaseConfig);
+const requiredConfigKeys = ["apiKey", "authDomain", "projectId", "appId"];
+const missingKeys = requiredConfigKeys.filter(
+  (key) => !firebaseConfig[key as keyof typeof firebaseConfig]
+);
+
+if (missingKeys.length > 0) {
+  console.error("Missing Firebase configuration for:", missingKeys);
+} else {
+  console.log("Firebase config loaded ✅");
+}
+
+// ✅ Only initialize once (important for Expo / React Native)
+const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+
+export const auth = initializeAuth(app, {
+  persistence: getReactNativePersistence(AsyncStorage),
+});
 export const db = getFirestore(app);
 export const functions = getFunctions(app);

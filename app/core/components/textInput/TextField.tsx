@@ -1,6 +1,5 @@
 import React, { ForwardedRef, useState } from "react";
 import {
-  Image,
   KeyboardTypeOptions,
   NativeSyntheticEvent,
   StyleSheet,
@@ -8,18 +7,18 @@ import {
   TextInput,
   TextInputFocusEventData,
   TextInputProps,
-  TouchableOpacity,
   View,
   ViewStyle,
 } from "react-native";
-import { useStyles } from "../../../styles/theme";
-import getAsset from "../../utils/getAsset";
+import { colors } from "../../../styles/colors";
+import { textStyles } from "../../../styles/textStyles";
 import { hexWithOpacity } from "../../utils/helpers";
-import { SVGName, ThemeSVG } from "../ThemeSVG";
+import { IconButton } from "../buttons/IconButton";
+import { SVGName } from "../ThemeSVG";
 
-type Props = {
+export type TextFieldProps = {
   style?: ViewStyle;
-  textToTheLeft?: boolean;
+  textToTheCenter?: boolean;
   onChangeText?: (text: string) => void;
   onClick?: () => void;
   value?: string;
@@ -27,19 +26,19 @@ type Props = {
   enableShowPassword?: boolean;
   onSubmitEditing?: (e: any) => void;
   label?: string;
-  ref?: any;
+  labelToTheLeft?: boolean;
   icon?: SVGName;
   removeUnderline?: boolean;
   errorColor?: string;
-  bottomSheetHandling?: boolean;
-  disableKeyboardToolbar?: boolean;
+  secureTextEntry?: boolean;
+  fieldWithBackground?: boolean;
+  backgroundColor?: string;
 } & TextInputProps;
 
 export type keyboardType = KeyboardTypeOptions | undefined;
 
 export const TextField = React.forwardRef(
-  (props: Props, ref: ForwardedRef<TextInput>) => {
-    const theme = useStyles();
+  (props: TextFieldProps, ref: ForwardedRef<TextInput>) => {
     const [focused, setFocused] = useState(false);
     const [secure, setSecure] = useState(props.secureTextEntry);
     const showPressed = () => {
@@ -55,28 +54,23 @@ export const TextField = React.forwardRef(
       setFocused(false);
       props.onBlur?.(e);
     };
-
+    const removeUnderline = props.removeUnderline || props.fieldWithBackground;
     return (
       <View style={[styles.container, props.style]}>
         {props.label && (
-          <View style={styles.labelContainer}>
-            <Text
-              style={[
-                theme.fontStyles.mini,
-                {
-                  color: hexWithOpacity(theme.colors.medium, 0.6),
-                },
-              ]}
-            >
-              {props.label}
-            </Text>
+          <View
+            style={[
+              styles.labelContainer,
+              { alignSelf: props.labelToTheLeft ? "flex-start" : "center" },
+            ]}
+          >
+            <Text style={[styles.labelText]}>{props.label}</Text>
           </View>
         )}
         <View style={styles.containerTextField}>
           <TextInput
-            editable={props.editable ?? true}
             {...props}
-            placeholderTextColor={hexWithOpacity(theme.colors.dark, 0.2)}
+            placeholderTextColor={hexWithOpacity(colors.dark, 0.2)}
             onPressIn={() => {
               if (props.onClick) {
                 props.onClick();
@@ -86,16 +80,22 @@ export const TextField = React.forwardRef(
             onBlur={handleBlur}
             style={[
               styles.textField,
-              theme.fontStyles.body,
-              { color: theme.colors.dark },
-              props.textToTheLeft
-                ? styles.textAlignLeft
-                : styles.textAlignCenter,
-              !props.removeUnderline && {
+              props.textToTheCenter
+                ? styles.textAlignCenter
+                : styles.textAlignLeft,
+              !removeUnderline && {
                 ...styles.underline,
                 borderBottomColor: focused
-                  ? theme.colors.primary
-                  : hexWithOpacity(theme.colors.medium, 0.6),
+                  ? colors.primary
+                  : hexWithOpacity(colors.medium, 0.6),
+              },
+              props.fieldWithBackground && {
+                backgroundColor: hexWithOpacity(colors.light, 0.3),
+                borderRadius: 10,
+                height: 60,
+              },
+              props.multiline && {
+                minHeight: 60,
               },
             ]}
             secureTextEntry={secure}
@@ -106,42 +106,27 @@ export const TextField = React.forwardRef(
               }
             }}
             returnKeyType="done"
-            {...(props.bottomSheetHandling ? {} : { ref })}
+            ref={ref}
             onSubmitEditing={props.onSubmitEditing}
-            disableFullscreenUI={props.disableKeyboardToolbar ?? false}
           />
           {props.secureTextEntry && (
-            <TouchableOpacity
+            <IconButton
+              icon={secure ? "Eye" : "EyeOff"}
               onPress={showPressed}
-              style={styles.iconContainer}
-            >
-              <Image
-                style={{ tintColor: theme.colors.dark }}
-                source={getAsset(secure ? "eye" : "eye_off")}
-              />
-            </TouchableOpacity>
-          )}
-          {props.icon && (
-            <TouchableOpacity
-              onPress={showPressed}
-              style={styles.iconContainer}
-            >
-              <ThemeSVG name={props.icon} primaryColor={theme.colors.medium} />
-            </TouchableOpacity>
+              size={24}
+              containerStyle={styles.passwordIconContainer}
+            />
           )}
         </View>
 
         {props.errorMessage && (
           <Text
             style={[
-              props.textToTheLeft
-                ? styles.textAlignLeft
-                : styles.textAlignCenter,
-              theme.fontStyles.small,
+              props.textToTheCenter
+                ? styles.textAlignCenter
+                : styles.textAlignLeft,
               styles.errorMessage,
-              {
-                color: props.errorColor ?? theme.colors.lightRed,
-              },
+              { color: props.errorColor ?? colors.error },
             ]}
           >
             {props.errorMessage}
@@ -158,7 +143,8 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "column",
     justifyContent: "flex-start",
-    alignItems: "flex-start",
+    alignItems: "center",
+    flex: 1,
   },
   containerTextField: {
     flexDirection: "row",
@@ -166,8 +152,10 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   textField: {
+    ...textStyles.body,
+    color: colors.dark,
     paddingHorizontal: 10,
-    height: 40,
+    minHeight: 40,
     flex: 1,
   },
   underline: {
@@ -175,14 +163,15 @@ const styles = StyleSheet.create({
   },
   errorMessage: {
     width: "100%",
-    marginLeft: 20,
+    ...textStyles.small,
+    color: colors.error,
+    alignSelf: "flex-start",
   },
-  iconContainer: {
+  passwordIconContainer: {
     position: "absolute",
     right: 10,
   },
   labelContainer: {
-    marginLeft: 20,
     width: "100%",
   },
   textAlignLeft: {
@@ -190,5 +179,12 @@ const styles = StyleSheet.create({
   },
   textAlignCenter: {
     textAlign: "center",
+  },
+  labelText: {
+    ...textStyles.mini,
+    color: hexWithOpacity(colors.dark, 0.7),
+  },
+  image: {
+    tintColor: colors.dark,
   },
 });

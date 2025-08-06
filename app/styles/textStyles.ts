@@ -13,42 +13,43 @@ export type TextStyles = {
   numbers: TextStyle;
 };
 
-const lora = "Lora_400Regular";
-const barlow = "Barlow_400Regular";
+const loraBold = "Lora_700Bold";
+const barlowBold = "Barlow_700Bold";
 const ubuntu = "Ubuntu_400Regular";
+const ubuntuBold = "Ubuntu_700Bold";
 
 export const textStyles = StyleSheet.create<TextStyles>({
   h1: {
-    fontFamily: lora,
+    fontFamily: loraBold,
     fontSize: 28,
-    fontWeight: "bold",
+    fontWeight: "normal", // Use normal with the bold font family
     fontStyle: "normal",
     lineHeight: 32,
     letterSpacing: 0,
     color: colors.dark,
   },
   h2: {
-    fontFamily: lora,
+    fontFamily: loraBold,
     fontSize: 24,
-    fontWeight: "bold",
+    fontWeight: "normal", // Use normal with the bold font family
     fontStyle: "normal",
     lineHeight: 30,
     letterSpacing: 0,
     color: colors.dark,
   },
   h3: {
-    fontFamily: ubuntu,
+    fontFamily: ubuntuBold,
     fontSize: 18,
-    fontWeight: "bold",
+    fontWeight: "normal", // Use normal with the bold font family
     fontStyle: "normal",
     lineHeight: 22,
     letterSpacing: 0,
     color: colors.dark,
   },
   h4: {
-    fontFamily: ubuntu,
+    fontFamily: ubuntuBold,
     fontSize: 16,
-    fontWeight: "bold",
+    fontWeight: "normal", // Use normal with the bold font family
     fontStyle: "normal",
     lineHeight: 24,
     letterSpacing: 0,
@@ -91,18 +92,18 @@ export const textStyles = StyleSheet.create<TextStyles>({
     color: colors.dark,
   },
   button: {
-    fontFamily: ubuntu,
+    fontFamily: ubuntuBold,
     fontSize: 15,
-    fontWeight: "bold",
+    fontWeight: "normal", // Use normal with the bold font family
     fontStyle: "normal",
     lineHeight: 20,
     letterSpacing: 0,
     color: colors.dark,
   },
   numbers: {
-    fontFamily: barlow,
+    fontFamily: barlowBold,
     fontSize: 16,
-    fontWeight: "bold",
+    fontWeight: "normal", // Use normal with the bold font family
     fontStyle: "normal",
     letterSpacing: 0,
     color: colors.dark,

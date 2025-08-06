@@ -1,4 +1,8 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { useHandleAuthenticationState } from "../features/authentication/utils/useHandleAuthenticationState";
+import { useHandleLoadUser } from "../features/authentication/utils/useHandleLoadUser";
+import { useMainStore } from "../store/mainStore";
+import { getUserId } from "../store/userSlice";
 import { AuthenticationStack } from "./AuthenticationStack";
 import { MainStack } from "./MainStack";
 
@@ -10,7 +14,9 @@ export type AppStackParams = {
 const Stack = createNativeStackNavigator<AppStackParams>();
 
 export const AppStack = () => {
-  const userInApp = false;
+  const userInApp = useMainStore(getUserId);
+  useHandleAuthenticationState();
+  useHandleLoadUser();
 
   const switchStack = () => {
     if (userInApp) {

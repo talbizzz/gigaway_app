@@ -1,9 +1,9 @@
 import { StyleSheet, Text, View } from "react-native";
 
-export const RegistrationScreen = () => {
+export const MarketplaceScreen = () => {
   return (
     <View style={styles.container}>
-      <Text>Registration Screen</Text>
+      <Text>Marketplace Screen</Text>
     </View>
   );
 };
