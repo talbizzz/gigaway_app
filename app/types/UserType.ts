@@ -1,6 +1,7 @@
 export type User = {
   id: string;
   type: "artist" | "business";
+  username: string;
   personalInfo: {
     name: string;
     familyName: string;
@@ -26,8 +27,7 @@ export type User = {
     profileDetailsCompleted?: boolean;
   };
   linkedIds?: {
-    postIds?: string[]; // Array of post IDs
-    gigIds?: string[]; // Array of event IDs
+    activityIds?: string[]; // Array of activity IDs associated with this user
     folowingIds?: string[]; // Array of user IDs that this user is following
     followersIds?: string[]; // Array of user IDs that are following this user
   };

@@ -33,6 +33,7 @@ export type TextFieldProps = {
   secureTextEntry?: boolean;
   fieldWithBackground?: boolean;
   backgroundColor?: string;
+  disabled?: boolean;
 } & TextInputProps;
 
 export type keyboardType = KeyboardTypeOptions | undefined;
@@ -56,7 +57,13 @@ export const TextField = React.forwardRef(
     };
     const removeUnderline = props.removeUnderline || props.fieldWithBackground;
     return (
-      <View style={[styles.container, props.style]}>
+      <View
+        style={[
+          styles.container,
+          props.style,
+          props.disabled && { opacity: 0.3 },
+        ]}
+      >
         {props.label && (
           <View
             style={[
@@ -72,7 +79,7 @@ export const TextField = React.forwardRef(
             {...props}
             placeholderTextColor={hexWithOpacity(colors.dark, 0.2)}
             onPressIn={() => {
-              if (props.onClick) {
+              if (props.onClick && !props.disabled) {
                 props.onClick();
               }
             }}

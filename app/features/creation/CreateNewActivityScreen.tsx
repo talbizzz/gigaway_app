@@ -1,12 +1,10 @@
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
-import { ScrollView } from "react-native-gesture-handler";
-import { hexWithOpacity } from "../../core/utils/helpers";
+import Header from "../../core/components/Header";
 import { MainStackParams } from "../../navigation/MainStack";
-import { sharedStyles } from "../../styles/sharedStyles";
-import { useStyles } from "../../styles/theme";
 import { ActivityType } from "../../types/ActivityType";
+import { CreateNewPostForm } from "./components/CreateNewPostForm";
+import { CreateNewServiceForm } from "./components/CreateNewServiceForm";
 import { CreateNewTripForm } from "./components/CreateNewTripForm";
 
 export type CreateNewActivityScreenParams = {
@@ -17,36 +15,44 @@ type Props = NativeStackScreenProps<MainStackParams, "CreateNewActivityScreen">;
 
 export const CreateNewActivityScreen = (props: Props) => {
   const { type } = props.route.params;
-  const theme = useStyles();
-  if (type !== "trip") {
-    return <></>; // Handle other types or show an error
-  }
+
+  const getTitle = () => {
+    switch (type) {
+      case "trip":
+        return "Create New Trip";
+      case "post":
+        return "Create New Post";
+      case "service":
+        return "Create New Service";
+      default:
+        return "Create New Activity";
+    }
+  };
+
+  const renderForm = () => {
+    switch (type) {
+      case "trip":
+        return <CreateNewTripForm />;
+      case "post":
+        return <CreateNewPostForm />;
+      case "service":
+        return <CreateNewServiceForm />;
+      default:
+        return <></>; // Handle other types or show an error
+    }
+  };
+
   return (
     <>
-      <ScrollView style={styles.container}>
-        <View style={[sharedStyles.gap20, styles.contentContainer]}>
-          <Text
-            style={[
-              theme.fontStyles.h2,
-              { color: hexWithOpacity(theme.colors.medium, 0.5) },
-            ]}
-          >
-            Create New Trip
-          </Text>
-          <CreateNewTripForm />
-        </View>
-      </ScrollView>
+      <Header
+        title={getTitle()}
+        titleShown
+        firstButtonLeft={{
+          iconName: "Back",
+          onClick: () => props.navigation.goBack(),
+        }}
+      />
+      {renderForm()}
     </>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    paddingTop: 100,
-  },
-  contentContainer: {
-    paddingBottom: 200,
-  },
-});

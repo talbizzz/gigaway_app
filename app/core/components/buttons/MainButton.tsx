@@ -28,54 +28,57 @@ type MainButtonProps = {
 export const MainButton = (props: MainButtonProps) => {
   return (
     <View style={[styles.container, props.containerStyle]}>
-      {props.loading ? (
-        <CircleSnail
-          size={25}
-          thickness={2}
-          indeterminate={true}
-          borderWidth={0}
-          color={props.textColor ? props.textColor : colors.primary}
-          unfilledColor={colors.light}
-        />
-      ) : (
-        <TouchableOpacity
-          disabled={props.disabled}
-          style={[
-            {
-              backgroundColor: props.backgroundColor
-                ? props.backgroundColor
-                : colors.primary,
-              opacity: props.disabled ? 0.5 : 1,
-            },
-            styles.buttonContainer,
-            {
-              paddingLeft: props.iconName ? 10 : 20,
-              borderRadius: props.bordersRounded ? 100 : 20,
-            },
-          ]}
-          {...props}
-        >
-          {props.iconName && (
-            <IconButton
-              icon={props.iconName}
-              primaryColor={props.iconPrimaryColor}
-              secondaryColor={props.iconSecondaryColor}
-              size={24}
-              disabled
+      <TouchableOpacity
+        disabled={props.disabled}
+        style={[
+          {
+            backgroundColor: props.backgroundColor
+              ? props.backgroundColor
+              : colors.primary,
+            opacity: props.disabled ? 0.5 : 1,
+          },
+          styles.buttonContainer,
+          {
+            paddingLeft: props.iconName ? 10 : 20,
+            borderRadius: props.bordersRounded ? 100 : 20,
+          },
+        ]}
+        {...props}
+      >
+        <>
+          {props.loading ? (
+            <CircleSnail
+              size={25}
+              thickness={2}
+              indeterminate={true}
+              borderWidth={0}
+              color={props.textColor ? props.textColor : colors.white}
             />
+          ) : (
+            <>
+              {props.iconName && (
+                <IconButton
+                  icon={props.iconName}
+                  primaryColor={props.iconPrimaryColor}
+                  secondaryColor={props.iconSecondaryColor}
+                  size={24}
+                  disabled
+                />
+              )}
+              <Text
+                style={[
+                  textStyles.button,
+                  {
+                    color: props.textColor ? props.textColor : colors.white,
+                  },
+                ]}
+              >
+                {props.title}
+              </Text>
+            </>
           )}
-          <Text
-            style={[
-              textStyles.button,
-              {
-                color: props.textColor ? props.textColor : colors.white,
-              },
-            ]}
-          >
-            {props.title}
-          </Text>
-        </TouchableOpacity>
-      )}
+        </>
+      </TouchableOpacity>
     </View>
   );
 };

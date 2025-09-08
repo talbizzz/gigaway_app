@@ -1,7 +1,6 @@
 /* This component is generated automatically by generateAssets.py. Do not edit it manually. 
 The component getAsset() helps us to use our theme on the svgs and make importing easier.
 To update please run `npm run generateAssets.ts`*/
-import { useStyles } from "../../styles/theme";
 import React from "react";
 import { SvgProps } from "react-native-svg";
 import ArrowRight from "../../assets/svgs/ArrowRight.svg";
@@ -10,11 +9,13 @@ import Chat from "../../assets/svgs/Chat.svg";
 import Checkmark from "../../assets/svgs/Checkmark.svg";
 import Close from "../../assets/svgs/Close.svg";
 import Coffee from "../../assets/svgs/Coffee.svg";
+import Comment from "../../assets/svgs/Comment.svg";
 import DrinkIcon from "../../assets/svgs/DrinkIcon.svg";
 import Eye from "../../assets/svgs/Eye.svg";
 import EyeOff from "../../assets/svgs/EyeOff.svg";
 import Feed from "../../assets/svgs/Feed.svg";
 import GoogleLogo from "../../assets/svgs/GoogleLogo.svg";
+import Heart from "../../assets/svgs/Heart.svg";
 import Home from "../../assets/svgs/Home.svg";
 import HouseIcon from "../../assets/svgs/HouseIcon.svg";
 import Localisation from "../../assets/svgs/Localisation.svg";
@@ -26,6 +27,7 @@ import Profile from "../../assets/svgs/Profile.svg";
 import Scanner from "../../assets/svgs/Scanner.svg";
 import Schedule from "../../assets/svgs/Schedule.svg";
 import Search from "../../assets/svgs/Search.svg";
+import { useStyles } from "../../styles/theme";
 
 export type SVGName =
   | "ArrowRight"
@@ -34,11 +36,13 @@ export type SVGName =
   | "Checkmark"
   | "Close"
   | "Coffee"
+  | "Comment"
   | "DrinkIcon"
   | "Eye"
   | "EyeOff"
   | "Feed"
   | "GoogleLogo"
+  | "Heart"
   | "Home"
   | "HouseIcon"
   | "Localisation"
@@ -62,11 +66,13 @@ const svgs: {
   Checkmark: Checkmark,
   Close: Close,
   Coffee: Coffee,
+  Comment: Comment,
   DrinkIcon: DrinkIcon,
   Eye: Eye,
   EyeOff: EyeOff,
   Feed: Feed,
   GoogleLogo: GoogleLogo,
+  Heart: Heart,
   Home: Home,
   HouseIcon: HouseIcon,
   Localisation: Localisation,

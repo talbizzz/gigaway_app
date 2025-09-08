@@ -30,16 +30,16 @@ export const ProfileScreenUserIntro = (props: Props) => {
       <Text style={[theme.fontStyles.body, { color: theme.colors.medium }]}>
         {profession}
       </Text>
-      <Text
-        style={[
-          theme.fontStyles.small,
-          { color: hexWithOpacity(theme.colors.medium, 0.7) },
-        ]}
-      >
-        {location?.address
-          ? `📍 ${location.address}`
-          : "📍 Location not specified"}
-      </Text>
+      {location && (
+        <Text
+          style={[
+            theme.fontStyles.small,
+            { color: hexWithOpacity(theme.colors.medium, 0.7) },
+          ]}
+        >
+          {location?.city ? `📍 ${location.city}` : "📍 Location not specified"}
+        </Text>
+      )}
     </View>
   );
 };

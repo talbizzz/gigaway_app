@@ -1,3 +1,4 @@
+import { Media } from "../MediaType";
 import { Location } from "../UserType";
 
 export type Trip = {
@@ -8,4 +9,5 @@ export type Trip = {
   endDate: string; // ISO date string
   location: Location;
   tripMemberIds?: string[]; // Array of user IDs
+  medias?: Media[]; // Array of media objects
 };

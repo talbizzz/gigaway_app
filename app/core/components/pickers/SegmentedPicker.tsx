@@ -25,7 +25,7 @@ type Props<T> = {
   disabled?: boolean;
 };
 
-export function SegmentedPicker<T extends string | number>({
+export function SegmentedPicker<T extends string | number | boolean>({
   options,
   selectedValue,
   onValueChange,

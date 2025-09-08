@@ -9,55 +9,49 @@ type Props = {
     name: string;
     iconName: SVGName;
   }[];
+  onTabChange?: (index: number) => void;
 };
 
 export const Tabs = (props: Props) => {
   const theme = useStyles();
   const [activeIndex, setActiveIndex] = useState(0);
-
+  const handleTabChange = (index: number) => {
+    setActiveIndex(index);
+    props.onTabChange?.(index);
+  };
   return (
     <View style={styles.container}>
       {props.tabs.map((tab, index) => (
-        <>
-          <TouchableOpacity
-            key={index}
-            style={[
-              styles.tabContainer,
-              {
-                borderBottomWidth: index === activeIndex ? 2 : 0,
-                borderBottomColor:
-                  index === activeIndex
-                    ? hexWithOpacity(theme.colors.medium, 0.3)
-                    : "transparent",
-              },
-            ]}
-            onPress={() => setActiveIndex(index)}
-          >
-            <ThemeSVG
-              name={tab.iconName}
-              width={index === activeIndex ? 28 : 24}
-              height={index === activeIndex ? 28 : 24}
-              primaryColor={
+        <TouchableOpacity
+          key={index}
+          style={[
+            styles.tabContainer,
+            {
+              borderBottomWidth: index === activeIndex ? 2 : 0,
+              borderBottomColor:
                 index === activeIndex
-                  ? theme.colors.background
-                  : hexWithOpacity(theme.colors.medium, 0.7)
-              }
-              secondaryColor={
-                index === activeIndex
-                  ? hexWithOpacity(theme.colors.medium, 0.7)
-                  : theme.colors.background
-              }
-            />
-          </TouchableOpacity>
-          {index < props.tabs.length - 1 && (
-            <View
-              style={[
-                styles.dividerView,
-                { backgroundColor: hexWithOpacity(theme.colors.medium, 0.1) },
-              ]}
-            />
-          )}
-        </>
+                  ? hexWithOpacity(theme.colors.medium, 0.3)
+                  : "transparent",
+            },
+          ]}
+          onPress={() => handleTabChange(index)}
+        >
+          <ThemeSVG
+            name={tab.iconName}
+            width={index === activeIndex ? 28 : 24}
+            height={index === activeIndex ? 28 : 24}
+            primaryColor={
+              index === activeIndex
+                ? theme.colors.background
+                : hexWithOpacity(theme.colors.medium, 0.7)
+            }
+            secondaryColor={
+              index === activeIndex
+                ? hexWithOpacity(theme.colors.medium, 0.7)
+                : theme.colors.background
+            }
+          />
+        </TouchableOpacity>
       ))}
     </View>
   );

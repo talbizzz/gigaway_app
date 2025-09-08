@@ -6,10 +6,12 @@ import { Trip } from "./activities/TripType";
 export type Activity = {
   id: string;
   userId: string;
-  ActivityType: ActivityType;
+  type: ActivityType;
   content: Review | Trip | Post | Service; // The actual post content, can be a review, trip, post, or service
   createdAt?: string; // ISO date string
   updatedAt?: string; // ISO date string
+  commentIds?: string[];
+  likeIds?: string[]; // Array of user IDs who liked the activity
 };
 
-export type ActivityType = "post" | "review" | "service" | "trip";
+export type ActivityType = "post" | "review" | "service" | "trip" | "gig";

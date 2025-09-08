@@ -42,6 +42,9 @@ export const sharedStyles = StyleSheet.create({
     height: 2,
     width: "100%",
   },
+  gap0: {
+    gap: 0,
+  },
   row: {
     flexDirection: "row",
     gap: 10,
@@ -74,5 +77,8 @@ export const sharedStyles = StyleSheet.create({
   },
   marginHorizontal20: {
     marginHorizontal: 20,
+  },
+  paddingHorizontal20: {
+    paddingHorizontal: 20,
   },
 });

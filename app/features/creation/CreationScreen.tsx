@@ -2,13 +2,13 @@ import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
+import { MainButton } from "../../core/components/buttons/MainButton";
 import Header from "../../core/components/Header";
-import { SegmentedPicker } from "../../core/components/pickers/SegmentedPicker";
 import { hexWithOpacity } from "../../core/utils/helpers";
 import { MainStackParams } from "../../navigation/MainStack";
 import { colors } from "../../styles/colors";
 import { sharedStyles } from "../../styles/sharedStyles";
-import { textStyles } from "../../styles/textStyles";
+import { useStyles } from "../../styles/theme";
 import { ActivityType } from "../../types/ActivityType";
 
 export const CreationScreen = () => {
@@ -28,6 +28,8 @@ export const CreationScreen = () => {
     });
   };
 
+  const theme = useStyles();
+
   return (
     <>
       <Header
@@ -39,23 +41,49 @@ export const CreationScreen = () => {
         headerTransparent
       />
       <View style={[styles.container, sharedStyles.gap20]}>
-        <Text
-          style={{
-            ...textStyles.body,
-            color: hexWithOpacity(colors.medium, 0.7),
-          }}
-        >
-          Activity Type
-        </Text>
-        <SegmentedPicker
-          options={[
-            { label: "Create Trip", value: "trip" },
-            { label: "Create Post", value: "post" },
-            { label: "Create Service", value: "service" },
-          ]}
-          selectedValue={currentTab}
-          onValueChange={selectNewTab}
-          style={styles.tabs}
+        <View style={sharedStyles.gap10}>
+          <Text
+            style={{
+              ...theme.fontStyles.h3,
+              color: hexWithOpacity(theme.colors.medium, 0.7),
+            }}
+          >
+            Add New Activity
+          </Text>
+          <Text
+            style={{
+              ...theme.fontStyles.body,
+              color: hexWithOpacity(theme.colors.medium, 0.5),
+            }}
+          >
+            You can add a new activity to your profile, the activity will be
+            visible to your followers. Proceed by selecting the type of activity
+            you want to create, then fill in the details.
+          </Text>
+        </View>
+        <MainButton
+          title="Create a Trip"
+          onPress={() =>
+            navigation.navigate("CreateNewActivityScreen", {
+              type: "trip",
+            })
+          }
+        />
+        <MainButton
+          title="Create a Service"
+          onPress={() =>
+            navigation.navigate("CreateNewActivityScreen", {
+              type: "service",
+            })
+          }
+        />
+        <MainButton
+          title="Create a Post"
+          onPress={() =>
+            navigation.navigate("CreateNewActivityScreen", {
+              type: "post",
+            })
+          }
         />
       </View>
     </>

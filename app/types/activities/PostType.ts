@@ -1,7 +1,9 @@
+import { Media } from "../MediaType";
+import { Location } from "../UserType";
+
 export type Post = {
   title?: string;
-  content: string;
-  location?: string;
-  commentIds?: string[];
-  mediaUrls?: string[];
+  description: string;
+  location?: Location;
+  medias?: Media[];
 };

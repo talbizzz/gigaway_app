@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Media } from "../../../types/MediaType";
 
 export const useHandleCreateNewTrip = () => {
   const [tripTitle, setTripTitle] = useState("");
@@ -9,6 +10,7 @@ export const useHandleCreateNewTrip = () => {
   const [purpose, setPurpose] = useState<"professional" | "personal">(
     "personal"
   );
+  const [medias, setMedias] = useState<Media[]>([]);
 
   const handleFieldChange = (
     field:
@@ -44,6 +46,15 @@ export const useHandleCreateNewTrip = () => {
     }
   };
 
+  useEffect(() => {
+    if (
+      startDate &&
+      (new Date(startDate) > new Date(endDate) || endDate === "")
+    ) {
+      setEndDate(startDate);
+    }
+  }, [startDate]);
+
   return {
     tripTitle,
     tripDescription,
@@ -51,6 +62,8 @@ export const useHandleCreateNewTrip = () => {
     endDate,
     city,
     purpose,
+    medias,
+    setMedias,
     handleFieldChange,
   };
 };

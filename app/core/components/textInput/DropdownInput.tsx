@@ -28,6 +28,7 @@ type Props = Omit<
   onSelectionChange?: (option: DropdownOption | undefined) => void;
   placeholder?: string;
   selectedValue?: string;
+  disabled?: boolean;
 };
 
 export const DropdownInput = ({
@@ -98,6 +99,7 @@ export const DropdownInput = ({
         placeholder={placeholder}
         editable={false}
         onClick={() => setIsVisible(true)}
+        disabled={textFieldProps.disabled || false}
       />
 
       <Modal

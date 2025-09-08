@@ -4,7 +4,6 @@ import { getUser } from "../../store/userSlice";
 
 export const HomeScreen = () => {
   const user = useMainStore(getUser);
-  console.log("User in HomeScreen:", user);
   return (
     <View style={styles.container}>
       <Text>Home Screen</Text>

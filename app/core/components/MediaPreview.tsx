@@ -6,45 +6,54 @@ import {
   useWindowDimensions,
   View,
 } from "react-native";
+import { Media } from "../../types/MediaType";
+import { VideoPlayer } from "./VideoPlayer";
 
 type Props = {
-  mediasUrls: string[];
+  medias: Media[];
 };
 
 export const MediaPreview = (props: Props) => {
-  const { mediasUrls } = props;
+  const { medias } = props;
+
   const [currentMainMediaIndex, setCurrentMainMediaIndex] = useState(0);
-  const secondaryMedias = mediasUrls.filter(
+  const secondaryMedias = medias.filter(
     (_, index) => index !== currentMainMediaIndex
   );
   const { width, height } = useWindowDimensions();
-  const mainMediaSize = width - 40;
-  const secondaryMediaSize =
-    secondaryMedias.length > 2
-      ? (width - 40) / secondaryMedias.length -
-        (secondaryMedias.length - 1) * 10
-      : (width - 40) / 3;
+  const mainMediaSize = width - 80;
+  // Calculate size for exactly 3 secondary medias with proper spacing
+  // Account for 2 gaps between 3 items (10px each) = 20px total
+  const secondaryMediaSize = (mainMediaSize - 30) / 3;
+  const renderMedia = (media: Media, height: number, width: number) =>
+    media.type === "video" ? (
+      <VideoPlayer
+        videoSource={media.uri}
+        width={width}
+        height={height}
+        autoplay
+        muted
+        loop
+        hideNativeControls
+      />
+    ) : (
+      <Image
+        source={{ uri: media.uri }}
+        width={width}
+        height={height}
+        style={styles.mediaContainer}
+      />
+    );
   return (
     <View style={styles.container}>
-      <Image
-        source={{ uri: mediasUrls[currentMainMediaIndex] }}
-        style={styles.mainMedia}
-        width={mainMediaSize}
-        height={height / 3}
-      />
+      {renderMedia(medias[currentMainMediaIndex], height / 3, mainMediaSize)}
       <View style={styles.secondaryMediasContainer}>
-        {secondaryMedias.map((uri) => (
+        {secondaryMedias.map((media) => (
           <TouchableOpacity
-            key={uri}
-            onPress={() => setCurrentMainMediaIndex(mediasUrls.indexOf(uri))}
+            key={media.id}
+            onPress={() => setCurrentMainMediaIndex(medias.indexOf(media))}
           >
-            <Image
-              key={uri}
-              source={{ uri }}
-              style={styles.secondaryMedia}
-              width={secondaryMediaSize}
-              height={100}
-            />
+            {renderMedia(media, secondaryMediaSize, secondaryMediaSize)}
           </TouchableOpacity>
         ))}
       </View>
@@ -56,17 +65,15 @@ const styles = StyleSheet.create({
   container: {
     gap: 10,
   },
-  mainMedia: {
-    borderRadius: 10,
-    marginBottom: 10,
-  },
-  secondaryMedia: {
-    borderRadius: 10,
-    marginBottom: 10,
-  },
   secondaryMediasContainer: {
     flexDirection: "row",
+    justifyContent: "flex-start",
     flexWrap: "wrap",
     gap: 10,
+  },
+  mediaContainer: {
+    borderRadius: 10,
+    overflow: "hidden",
+    backgroundColor: "aliceblue",
   },
 });

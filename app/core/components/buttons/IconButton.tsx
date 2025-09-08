@@ -27,8 +27,8 @@ export const IconButton = (props: Props) => {
           backgroundColor: props.backgroundFilled
             ? props.bgColor ?? colors.primary
             : "transparent",
-          height: size * 2,
-          width: size * 2,
+          height: Math.min(48, size * 2),
+          width: Math.min(48, size * 2),
         },
         props.containerStyle,
       ]}

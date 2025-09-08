@@ -5,6 +5,8 @@ import { useStyles } from "../../../styles/theme";
 
 type Props = {
   profilePictureUrl?: string;
+  width?: number;
+  height?: number;
 };
 
 export const ProfilePicturePreview = (props: Props) => {
@@ -12,17 +14,26 @@ export const ProfilePicturePreview = (props: Props) => {
   const theme = useStyles();
 
   return (
-    <View style={[styles.profilePictureContainer, sharedStyles.shadow]}>
+    <View
+      style={[
+        styles.profilePictureContainer,
+        {
+          width: props.width ? (props.width * 4) / 3 : 80,
+          height: props.height ? (props.height * 4) / 3 : 80,
+        },
+        sharedStyles.shadow,
+      ]}
+    >
       {profilePictureUrl ? (
         <ImageBackground
           source={{ uri: profilePictureUrl }}
-          style={{ width: 60, height: 60 }}
+          style={{ width: props.width || 60, height: props.height || 60 }}
         />
       ) : (
         <ThemeSVG
           name="Profile"
-          width={60}
-          height={60}
+          width={props.width || 60}
+          height={props.height || 60}
           primaryColor={theme.colors.medium}
         />
       )}
