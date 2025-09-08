@@ -17,6 +17,11 @@ export const sharedStyles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
+  radiusTop20: {
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    overflow: "hidden",
+  },
   shadow: {
     shadowColor: "#000",
     boxShadow: "2px 4px 10px 3px rgba(100, 120, 124, 0.2)",
@@ -61,7 +66,7 @@ export const sharedStyles = StyleSheet.create({
     textAlign: "center",
   },
   textUnderlined: {
-    textDecorationLine: "underline",
+    borderBottomWidth: 1,
   },
   gap10: {
     gap: 10,
