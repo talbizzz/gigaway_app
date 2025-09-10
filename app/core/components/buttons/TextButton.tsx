@@ -41,7 +41,12 @@ export const TextButton = (props: Props) => {
           styles.text,
           props.textStyle,
           props.color ? { color: props.color } : { color: colors.white },
-          props.underline ? sharedStyles.textUnderlined : null,
+          props.underline
+            ? {
+                ...sharedStyles.textUnderlined,
+                borderBottomColor: props.color ? props.color : colors.white,
+              }
+            : null,
         ]}
       >
         {props.title}

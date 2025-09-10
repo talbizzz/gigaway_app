@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { StyleSheet, TextInput, TouchableOpacity, View } from "react-native";
+import { StyleSheet, TextInput, View } from "react-native";
 import { IconButton } from "../../../core/components/buttons/IconButton";
 import { hexWithOpacity } from "../../../core/utils/helpers";
 import { useMainStore } from "../../../store/mainStore";
@@ -49,8 +49,8 @@ export const CommentInput = (props: Props) => {
     <View style={[styles.container, sharedStyles.paddingHorizontal20]}>
       <ProfilePicturePreview
         profilePictureUrl={currentUser?.profileDetails?.profilePictureUrl}
-        width={24}
-        height={24}
+        width={32}
+        height={32}
       />
       <View style={styles.inputContainer}>
         <TextInput
@@ -73,25 +73,13 @@ export const CommentInput = (props: Props) => {
           blurOnSubmit={false}
           textAlignVertical="top"
         />
-        {canSubmit && (
-          <TouchableOpacity
-            style={[
-              styles.sendButton,
-              {
-                backgroundColor: hexWithOpacity(theme.colors.primary, 0.1),
-              },
-            ]}
-            onPress={handleSubmitComment}
-            disabled={isSubmitting}
-          >
-            <IconButton
-              icon="ArrowRight"
-              size={20}
-              primaryColor={theme.colors.primary}
-              disabled={isSubmitting}
-            />
-          </TouchableOpacity>
-        )}
+        <IconButton
+          icon="ArrowRight"
+          size={20}
+          primaryColor={theme.colors.primary}
+          disabled={isSubmitting || !canSubmit}
+          onPress={handleSubmitComment}
+        />
       </View>
     </View>
   );
@@ -100,39 +88,22 @@ export const CommentInput = (props: Props) => {
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
-    alignItems: "flex-start",
-    paddingVertical: 12,
-    paddingBottom: 16,
-    gap: 12,
-    backgroundColor: "transparent",
+    alignItems: "center",
+    gap: 10,
     width: "100%",
   },
   inputContainer: {
-    flex: 1,
     flexDirection: "row",
-    alignItems: "flex-end",
-    position: "relative",
+    alignItems: "center",
+    width: "100%",
   },
   textInput: {
-    flex: 1,
-    borderRadius: 20,
+    borderRadius: 15,
     borderWidth: 1,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    minHeight: 36,
-    maxHeight: 100,
+    paddingHorizontal: 20,
+    paddingTop: 15,
+    paddingBottom: 20,
     textAlignVertical: "center",
-    fontSize: 16,
-    lineHeight: 20,
-  },
-  sendButton: {
-    position: "absolute",
-    right: 4,
-    bottom: 4,
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    justifyContent: "center",
-    alignItems: "center",
+    width: "75%",
   },
 });

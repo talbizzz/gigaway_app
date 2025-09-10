@@ -23,8 +23,16 @@ export const sharedStyles = StyleSheet.create({
     overflow: "hidden",
   },
   shadow: {
+    // Shadow for iOS
     shadowColor: "#000",
-    boxShadow: "2px 4px 10px 3px rgba(100, 120, 124, 0.2)",
+    shadowOffset: {
+      width: 0,
+      height: -2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    // Shadow for Android
+    elevation: 5,
   },
   textShadow: {
     textShadowColor: "rgba(0, 0, 0, 0.25)",

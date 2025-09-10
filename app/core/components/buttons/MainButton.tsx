@@ -12,7 +12,7 @@ import { textStyles } from "../../../styles/textStyles";
 import { SVGName } from "../ThemeSVG";
 import { IconButton } from "./IconButton";
 
-type MainButtonProps = {
+export type MainButtonProps = {
   title: string;
   disabled?: boolean;
   loading?: boolean;

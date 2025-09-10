@@ -4,6 +4,10 @@ import {
   CreateNewActivityScreenParams,
 } from "../features/creation/CreateNewActivityScreen";
 import { CreationScreen } from "../features/creation/CreationScreen";
+import {
+  CommentsScreen,
+  CommentsScreenParams,
+} from "../features/profile/components/CommentsScreen";
 import { TabNavigator, TabNavigatorParams } from "./TabNavigator";
 
 export type MainStackParams = {
@@ -11,6 +15,7 @@ export type MainStackParams = {
   HomeScreen: undefined;
   CreationScreen: undefined;
   CreateNewActivityScreen: CreateNewActivityScreenParams;
+  CommentsScreen: CommentsScreenParams;
 };
 
 const Stack = createNativeStackNavigator<MainStackParams>();
@@ -34,6 +39,14 @@ export const MainStack = () => {
       <Stack.Screen
         name="CreateNewActivityScreen"
         component={CreateNewActivityScreen}
+      />
+      <Stack.Screen
+        name="CommentsScreen"
+        component={CommentsScreen}
+        options={() => ({
+          presentation: "transparentModal",
+          animation: "fade",
+        })}
       />
     </Stack.Navigator>
   );

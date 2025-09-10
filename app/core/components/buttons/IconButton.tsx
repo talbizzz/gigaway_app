@@ -1,6 +1,7 @@
-import { StyleSheet, TouchableOpacity, ViewStyle } from "react-native";
+import { StyleSheet, ViewStyle } from "react-native";
 import { colors } from "../../../styles/colors";
 import { SVGName, ThemeSVG } from "../ThemeSVG";
+import { CustomButton } from "./CustomButton";
 
 type Props = {
   icon: SVGName | undefined;
@@ -19,7 +20,7 @@ export const IconButton = (props: Props) => {
   const size = props.size;
 
   return (
-    <TouchableOpacity
+    <CustomButton
       disabled={props.disabled}
       style={[
         styles.container,
@@ -27,8 +28,6 @@ export const IconButton = (props: Props) => {
           backgroundColor: props.backgroundFilled
             ? props.bgColor ?? colors.primary
             : "transparent",
-          height: Math.min(48, size * 2),
-          width: Math.min(48, size * 2),
         },
         props.containerStyle,
       ]}
@@ -45,7 +44,7 @@ export const IconButton = (props: Props) => {
         width={size}
         height={size}
       />
-    </TouchableOpacity>
+    </CustomButton>
   );
 };
 
@@ -53,6 +52,7 @@ const styles = StyleSheet.create({
   container: {
     justifyContent: "center",
     alignItems: "center",
-    borderRadius: 100,
+    minHeight: 48,
+    minWidth: 48,
   },
 });

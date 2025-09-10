@@ -32,11 +32,11 @@ export const CreateNewPostForm = () => {
     location: { city },
   };
 
-  const handleUploadNewPost = () => {
+  const handleUploadNewPost = async () => {
     console.log("Uploading new post:", newPost);
     setLoading(true);
     try {
-      uploadNewPost(newPost, medias);
+      await uploadNewPost(newPost, medias);
     } catch (error) {
       console.error("Error uploading new post:", error);
       throw new Error(`Failed to upload new post: ${error}`);

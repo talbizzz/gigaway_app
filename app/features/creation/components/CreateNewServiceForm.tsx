@@ -56,11 +56,11 @@ export const CreateNewServiceForm = (props: Props) => {
     currency: currency || undefined,
   };
 
-  const handleUploadNewService = () => {
+  const handleUploadNewService = async () => {
     console.log("Uploading new service:", newService);
     setLoading(true);
     try {
-      uploadNewService(newService, medias);
+      await uploadNewService(newService, medias);
     } catch (error) {
       console.error("Error uploading new service:", error);
       throw new Error(`Failed to upload new service: ${error}`);

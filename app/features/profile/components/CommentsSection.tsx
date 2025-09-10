@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
-import { sharedStyles } from "../../../styles/sharedStyles";
+import { TextButton } from "../../../core/components/buttons/TextButton";
 import { useStyles } from "../../../styles/theme";
 import { Comment } from "../../../types/CommentType";
 import { useHandleGetMultipleUsers } from "../utils/useHandleGetMultipleUsers";
@@ -8,32 +8,32 @@ import { CommentPreview } from "./CommentPreview";
 type Props = {
   comments: Comment[];
   maxCommentsToShow?: number;
+  handleViewAllComments?: () => void;
 };
 
 export const CommentsSection = (props: Props) => {
-  const { comments, maxCommentsToShow = 3 } = props;
+  const {
+    comments,
+    maxCommentsToShow = comments?.length || 0,
+    handleViewAllComments,
+  } = props;
   const theme = useStyles();
 
   if (!comments || comments.length === 0) {
     return null;
   }
 
-  // Sort comments by creation date (newest first for Instagram-like behavior)
   const sortedComments = [...comments].sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   );
 
-  // Limit the number of comments to show
   const commentsToShow = sortedComments.slice(0, maxCommentsToShow);
   const hasMoreComments = sortedComments.length > maxCommentsToShow;
 
-  // Get unique user IDs from comments
   const userIds = [...new Set(commentsToShow.map((comment) => comment.userId))];
 
-  // Batch fetch user data
   const { users, isLoading } = useHandleGetMultipleUsers(userIds);
 
-  // Don't render anything while loading user data
   if (isLoading) {
     return (
       <View style={[styles.container, styles.loadingContainer]}>
@@ -46,17 +46,6 @@ export const CommentsSection = (props: Props) => {
 
   return (
     <View style={styles.container}>
-      {hasMoreComments && (
-        <View
-          style={[styles.viewAllContainer, sharedStyles.paddingHorizontal20]}
-        >
-          <Text
-            style={[theme.fontStyles.small, { color: theme.colors.medium }]}
-          >
-            View all {sortedComments.length} comments
-          </Text>
-        </View>
-      )}
       {commentsToShow.map((comment) => {
         const commentAuthor = users[comment.userId];
         // Only render if we have the user data
@@ -70,6 +59,14 @@ export const CommentsSection = (props: Props) => {
           />
         );
       })}
+      {hasMoreComments && (
+        <TextButton
+          title={`View all ${sortedComments.length} comments`}
+          color={theme.colors.dark}
+          underline
+          onPress={handleViewAllComments}
+        />
+      )}
     </View>
   );
 };
@@ -77,12 +74,13 @@ export const CommentsSection = (props: Props) => {
 const styles = StyleSheet.create({
   container: {
     width: "100%",
+    paddingHorizontal: 20,
+    gap: 10,
+    paddingVertical: 10,
   },
-  viewAllContainer: {
-    paddingVertical: 4,
-  },
+
   loadingContainer: {
     paddingHorizontal: 20,
-    paddingVertical: 8,
+    paddingVertical: 10,
   },
 });

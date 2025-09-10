@@ -42,11 +42,11 @@ export const CreateNewTripForm = () => {
     medias,
   };
 
-  const handleUploadNewTrip = () => {
+  const handleUploadNewTrip = async () => {
     console.log("Uploading new trip:", newTrip);
     setLoading(true);
     try {
-      uploadNewTrip(newTrip);
+      await uploadNewTrip(newTrip);
     } catch (error) {
       console.error("Error uploading new trip:", error);
       throw new Error(`Failed to upload new trip: ${error}`);
@@ -55,13 +55,7 @@ export const CreateNewTripForm = () => {
     navigation.popToTop();
   };
 
-  const submitButtonDisabled =
-    !tripTitle ||
-    !tripDescription ||
-    !startDate ||
-    !endDate ||
-    !city ||
-    !purpose;
+  const submitButtonDisabled = !tripTitle || !tripDescription || !city;
 
   return (
     <>
@@ -92,7 +86,6 @@ export const CreateNewTripForm = () => {
               handleFieldChange("startDate", date);
             }}
             style={sharedStyles.flex1}
-            minimumDate={new Date()}
           />
           <DateInput
             label="End Date"
@@ -102,7 +95,6 @@ export const CreateNewTripForm = () => {
               handleFieldChange("endDate", date);
             }}
             style={sharedStyles.flex1}
-            minimumDate={startDate ? new Date(startDate) : new Date()}
           />
         </View>
         <CountryCitySelectorDropDown

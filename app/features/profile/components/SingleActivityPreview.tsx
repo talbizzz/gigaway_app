@@ -1,7 +1,9 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { StyleSheet, Text, View } from "react-native";
 import { MediaDisplay } from "../../../core/components/MediaDisplay";
-import { ThemeSVG } from "../../../core/components/ThemeSVG";
 import { hexWithOpacity } from "../../../core/utils/helpers";
+import { MainStackParams } from "../../../navigation/MainStack";
 import { useMainStore } from "../../../store/mainStore";
 import { getUser } from "../../../store/userSlice";
 import { sharedStyles } from "../../../styles/sharedStyles";
@@ -16,8 +18,7 @@ import {
 } from "../utils/activityLikesAndCommentsUtils";
 import { useHandleActivityLikesAndComments } from "../utils/useHandleActivityLikesAndComments";
 import { useHandleGetUserActivity } from "../utils/useHandleGetUserActivity";
-import { CommentInput } from "./CommentInput";
-import { CommentsSection } from "./CommentsSection";
+import { LikesCommentsOverview } from "./LikesCommentsOverview";
 import { ProfilePicturePreview } from "./ProfilePicturePreview";
 
 type Props = {
@@ -28,6 +29,9 @@ type Props = {
 export const SingleActivityPreview = (props: Props) => {
   const { activityId, selectedUser } = props;
   const theme = useStyles();
+
+  const navigation =
+    useNavigation<NativeStackNavigationProp<MainStackParams>>();
 
   const mainUser = useMainStore(getUser);
   const user = selectedUser || mainUser;
@@ -83,6 +87,14 @@ export const SingleActivityPreview = (props: Props) => {
     }
   };
 
+  const handleViewAllComments = () => {
+    if (!userActivity?.id || !user?.id) return;
+    navigation.navigate("CommentsScreen", {
+      activityId: userActivity?.id,
+      userId: user?.id,
+    });
+  };
+
   return (
     <View
       style={[
@@ -129,72 +141,21 @@ export const SingleActivityPreview = (props: Props) => {
           />
         </View>
       )}
-      <View style={[styles.footer, sharedStyles.paddingHorizontal20]}>
-        <Text style={theme.fontStyles.mini}>
+      <View style={[styles.footer]}>
+        <Text style={[theme.fontStyles.mini, sharedStyles.paddingHorizontal20]}>
           {new Date(userActivity.createdAt ?? "").toLocaleDateString("en-US", {
             weekday: "long",
             month: "long",
             day: "numeric",
           })}
         </Text>
-        <View style={sharedStyles.row}>
-          <TouchableOpacity
-            onPress={handleLikePress}
-            style={[sharedStyles.row, sharedStyles.gap0]}
-          >
-            <ThemeSVG
-              name="Heart"
-              width={32}
-              height={32}
-              primaryColor={theme.colors.primary}
-              secondaryColor={
-                didUserLikeActivity
-                  ? theme.colors.primary
-                  : theme.colors.background
-              }
-            />
-          </TouchableOpacity>
-          <View style={[sharedStyles.row, sharedStyles.gap0]}>
-            <ThemeSVG
-              name="Comment"
-              width={32}
-              height={32}
-              primaryColor={theme.colors.primary}
-              secondaryColor={theme.colors.background}
-            />
-            <Text
-              style={[
-                theme.fontStyles.mini,
-                { color: theme.colors.medium, marginLeft: 5 },
-              ]}
-            >
-              {userActivity.commentIds?.length ?? 0} comments
-            </Text>
-          </View>
-        </View>
+        <LikesCommentsOverview
+          likeActive={didUserLikeActivity}
+          handleLikePress={handleLikePress}
+          handleViewAllComments={handleViewAllComments}
+          commentsCount={comments.length}
+        />
       </View>
-      {comments.length > 0 && (
-        <>
-          <CommentsSection comments={comments} maxCommentsToShow={3} />
-          <View
-            style={[
-              sharedStyles.dividerView,
-              {
-                backgroundColor: hexWithOpacity(theme.colors.medium, 0.05),
-                marginVertical: 8,
-                marginHorizontal: 20,
-              },
-            ]}
-          />
-        </>
-      )}
-      <CommentInput
-        activityId={userActivity.id}
-        onCommentAdded={() => {
-          // Comments will automatically update via the real-time listener
-          // No need to manually refresh
-        }}
-      />
     </View>
   );
 };

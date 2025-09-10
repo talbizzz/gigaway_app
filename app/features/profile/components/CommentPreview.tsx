@@ -28,8 +28,8 @@ export const CommentPreview = (props: Props) => {
     <View style={[styles.container]}>
       <ProfilePicturePreview
         profilePictureUrl={commentAuthor.profileDetails?.profilePictureUrl}
-        width={24}
-        height={24}
+        width={32}
+        height={32}
       />
       <View style={styles.contentContainer}>
         <View
@@ -38,9 +38,7 @@ export const CommentPreview = (props: Props) => {
             { backgroundColor: hexWithOpacity(theme.colors.light, 0.5) },
           ]}
         >
-          <Text style={[theme.fontStyles.small, styles.authorName]}>
-            {authorName}
-          </Text>
+          <Text style={[theme.fontStyles.h4]}>{authorName}</Text>
           <Text style={[theme.fontStyles.body, { color: theme.colors.dark }]}>
             {comment.content}
           </Text>
@@ -48,14 +46,6 @@ export const CommentPreview = (props: Props) => {
         <View style={[sharedStyles.row, styles.metaContainer]}>
           <Text style={[theme.fontStyles.mini, { color: theme.colors.medium }]}>
             {timeAgo}
-          </Text>
-          <Text
-            style={[
-              theme.fontStyles.mini,
-              { color: hexWithOpacity(theme.colors.medium, 0.8) },
-            ]}
-          >
-            Reply
           </Text>
         </View>
       </View>
@@ -93,25 +83,15 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "flex-start",
-    paddingVertical: 8,
-    paddingHorizontal: 20,
-    gap: 12,
+    gap: 10,
   },
   contentContainer: {
     flex: 1,
-    gap: 4,
+    gap: 5,
   },
   commentBubble: {
-    borderRadius: 16,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    gap: 2,
+    padding: 10,
+    borderRadius: 10,
   },
-  authorName: {
-    fontWeight: "600",
-  },
-  metaContainer: {
-    paddingLeft: 12,
-    gap: 15,
-  },
+  metaContainer: {},
 });
