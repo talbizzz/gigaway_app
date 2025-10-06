@@ -4,7 +4,6 @@ export type User = {
   username: string;
   personalInfo: {
     name: string;
-    familyName: string;
     email: string;
     profession?: string;
     phoneNumber?: string;
@@ -40,5 +39,6 @@ export type AvailabilityFlags = {
 };
 
 export type Location = {
+  country: string;
   city: string;
 };

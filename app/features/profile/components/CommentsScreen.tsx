@@ -1,13 +1,9 @@
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { StyleSheet, View } from "react-native";
+import { BarredIconComponent } from "../../../core/components/BarredIconComponent";
 import { BottomSheetWrapper } from "../../../core/components/BottomSheetWrapper";
 import { MainStackParams } from "../../../navigation/MainStack";
-import {
-  removeActivityLike,
-  uploadActivityLike,
-} from "../utils/activityLikesAndCommentsUtils";
-import { useHandleActivityLikesAndComments } from "../utils/useHandleActivityLikesAndComments";
-import { useHandleGetUserActivity } from "../utils/useHandleGetUserActivity";
+import { useHandleActivityComments } from "../utils/useHandleActivityComments";
 import { CommentInput } from "./CommentInput";
 import { CommentsSection } from "./CommentsSection";
 
@@ -19,37 +15,35 @@ export type CommentsScreenParams = {
 type Props = NativeStackScreenProps<MainStackParams, "CommentsScreen">;
 
 export const CommentsScreen = (props: Props) => {
-  const { userId, activityId } = props.route.params;
-  const { isLoading, userActivity, error } =
-    useHandleGetUserActivity(activityId);
+  const { activityId } = props.route.params;
+  const { comments } = useHandleActivityComments(activityId ?? "");
 
-  const { comments } = useHandleActivityLikesAndComments(
-    userActivity?.likeIds ?? [],
-    userActivity?.commentIds ?? []
-  );
-
-  const likes = userActivity?.likeIds || [];
-  const didUserLikeActivity = likes.includes(userId);
-
-  const handleLikePress = async () => {
-    if (!activityId || !userId) {
-      console.error("User activity or user ID is not available");
-      return;
-    }
-    if (didUserLikeActivity) {
-      await removeActivityLike(activityId, userId);
-    } else {
-      await uploadActivityLike(activityId, userId);
-    }
+  const handleCommentAdded = () => {
+    // Since we're using real-time listeners (onSnapshot),
+    // the comments will automatically update when a new comment is added
+    // No additional refresh logic needed here as Firebase handles it
+    console.log(
+      "Comment added - activity will update automatically via onSnapshot"
+    );
   };
 
   return (
     <BottomSheetWrapper
-      footerComponent={<CommentInput activityId={activityId} />}
+      footerComponent={
+        <CommentInput
+          activityId={activityId}
+          onCommentAdded={handleCommentAdded}
+        />
+      }
     >
       <View style={[styles.container]}>
         <CommentsSection comments={comments} />
       </View>
+      {
+        comments?.length === 0 && (
+          <BarredIconComponent iconName="Comment" title="Comment" />
+        ) /* Show when there are no comments */
+      }
     </BottomSheetWrapper>
   );
 };

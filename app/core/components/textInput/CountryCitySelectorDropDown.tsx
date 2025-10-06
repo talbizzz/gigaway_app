@@ -1,13 +1,13 @@
 import { City, Country } from "country-state-city";
 import { useState } from "react";
-import { sharedStyles } from "../../../styles/sharedStyles";
 import { DropdownInput } from "./DropdownInput";
 
 type Props = {
   onSelectionChange?: (
-    option: { label: string; value: string } | undefined
+    option: { country: string; city: string } | undefined
   ) => void;
   selectedValue?: string;
+  fieldRequired?: boolean;
 };
 
 export const allCountries = Country.getAllCountries().map((c) => ({
@@ -28,7 +28,7 @@ export const CountryCitySelectorDropDown = (props: Props) => {
   return (
     <>
       <DropdownInput
-        label={"Country"}
+        label={"Country" + (props.fieldRequired ? "*" : "")}
         placeholder={"Select a country"}
         optionsList={allCountries.map((country) => ({
           label: country.label,
@@ -39,20 +39,22 @@ export const CountryCitySelectorDropDown = (props: Props) => {
           setCountry(option?.value);
           setCity(undefined); // Reset city when country changes
           console.log("Selected country:", option);
-          props.onSelectionChange?.(option);
         }}
-        style={sharedStyles.flex1}
       />
       <DropdownInput
-        label={"City"}
+        label={"City" + (props.fieldRequired ? "*" : "")}
         placeholder={"Select a city"}
         optionsList={allCities}
         onSelectionChange={(option) => {
           setCity(option?.value);
-          props.onSelectionChange?.(option);
+          if (option?.value && country) {
+            props.onSelectionChange?.({
+              country: country || "",
+              city: option?.value || "",
+            });
+          }
         }}
         selectedValue={city}
-        style={sharedStyles.flex1}
         disabled={!country} // Disable city dropdown if no country is selected
       />
     </>

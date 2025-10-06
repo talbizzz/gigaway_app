@@ -1,46 +1,23 @@
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
+import { BottomSheetWrapper } from "../../core/components/BottomSheetWrapper";
 import { MainButton } from "../../core/components/buttons/MainButton";
-import Header from "../../core/components/Header";
 import { hexWithOpacity } from "../../core/utils/helpers";
 import { MainStackParams } from "../../navigation/MainStack";
 import { colors } from "../../styles/colors";
 import { sharedStyles } from "../../styles/sharedStyles";
 import { useStyles } from "../../styles/theme";
-import { ActivityType } from "../../types/ActivityType";
 
 export const CreationScreen = () => {
   const navigation =
     useNavigation<NativeStackNavigationProp<MainStackParams>>();
 
-  const [currentTab, setCurrentTab] = useState<ActivityType>();
-
-  const selectNewTab = (value: ActivityType) => {
-    setCurrentTab(value);
-    navigateToTab(value);
-  };
-
-  const navigateToTab = (value: ActivityType) => {
-    navigation.navigate("CreateNewActivityScreen", {
-      type: value,
-    });
-  };
-
   const theme = useStyles();
 
   return (
-    <>
-      <Header
-        firstButtonLeft={{
-          iconName: "Back",
-          onClick: () => navigation.goBack(),
-        }}
-        titleColor={colors.primary}
-        headerTransparent
-      />
-      <View style={[styles.container, sharedStyles.gap20]}>
+    <BottomSheetWrapper containerStyle={[styles.container, sharedStyles.gap20]}>
+      <View style={[styles.contentContainer, sharedStyles.gap10]}>
         <View style={sharedStyles.gap10}>
           <Text
             style={{
@@ -62,31 +39,43 @@ export const CreationScreen = () => {
           </Text>
         </View>
         <MainButton
-          title="Create a Trip"
-          onPress={() =>
+          title="Add a Trip"
+          onPress={() => {
+            navigation.popToTop();
             navigation.navigate("CreateNewActivityScreen", {
               type: "trip",
-            })
-          }
+            });
+          }}
         />
         <MainButton
-          title="Create a Service"
-          onPress={() =>
+          title="Add a Service"
+          onPress={() => {
+            navigation.popToTop();
             navigation.navigate("CreateNewActivityScreen", {
               type: "service",
-            })
-          }
+            });
+          }}
         />
         <MainButton
-          title="Create a Post"
-          onPress={() =>
+          title="Add a Post"
+          onPress={() => {
+            navigation.popToTop();
             navigation.navigate("CreateNewActivityScreen", {
               type: "post",
-            })
-          }
+            });
+          }}
+        />
+        <MainButton
+          title="Add a Gig"
+          onPress={() => {
+            navigation.popToTop();
+            navigation.navigate("CreateNewActivityScreen", {
+              type: "gig",
+            });
+          }}
         />
       </View>
-    </>
+    </BottomSheetWrapper>
   );
 };
 
@@ -94,7 +83,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
-    paddingTop: 120,
+    paddingTop: 10,
     paddingHorizontal: 20,
   },
   contentContainer: {

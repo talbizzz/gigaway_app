@@ -14,7 +14,7 @@ export const ProfileScreenUserAvailability = (props: Props) => {
 
   return (
     <View style={styles.container}>
-      {!userAvailabilityFlags?.isAvailableForCoffee && (
+      {userAvailabilityFlags?.isAvailableForCoffee && (
         <View style={styles.availabilityFlag}>
           <ThemeSVG name="DrinkIcon" />
           <Text
@@ -27,7 +27,7 @@ export const ProfileScreenUserAvailability = (props: Props) => {
           </Text>
         </View>
       )}
-      {!userAvailabilityFlags?.isAvailableForAccomodationSharing && (
+      {userAvailabilityFlags?.isAvailableForAccomodationSharing && (
         <View style={styles.availabilityFlag}>
           <ThemeSVG name="HouseIcon" />
           <Text

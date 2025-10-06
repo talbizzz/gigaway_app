@@ -8,6 +8,11 @@ import {
   CommentsScreen,
   CommentsScreenParams,
 } from "../features/profile/components/CommentsScreen";
+import {
+  EditUserSingleInfoScreen,
+  EditUserSingleInfoScreenParams,
+} from "../features/settings/EditUserSingleInfoScreen";
+import { ProfileSettingsScreen } from "../features/settings/ProfileSettingsScreen";
 import { TabNavigator, TabNavigatorParams } from "./TabNavigator";
 
 export type MainStackParams = {
@@ -16,6 +21,8 @@ export type MainStackParams = {
   CreationScreen: undefined;
   CreateNewActivityScreen: CreateNewActivityScreenParams;
   CommentsScreen: CommentsScreenParams;
+  ProfileSettingsScreen: undefined;
+  EditUserSingleInfoScreen: EditUserSingleInfoScreenParams;
 };
 
 const Stack = createNativeStackNavigator<MainStackParams>();
@@ -35,7 +42,13 @@ export const MainStack = () => {
         component={TabNavigator}
         initialParams={{ screen: "HomeScreen" }}
       />
-      <Stack.Screen name="CreationScreen" component={CreationScreen} />
+      <Stack.Screen
+        name="CreationScreen"
+        component={CreationScreen}
+        options={{
+          presentation: "transparentModal",
+        }}
+      />
       <Stack.Screen
         name="CreateNewActivityScreen"
         component={CreateNewActivityScreen}
@@ -47,6 +60,14 @@ export const MainStack = () => {
           presentation: "transparentModal",
           animation: "fade",
         })}
+      />
+      <Stack.Screen
+        name="ProfileSettingsScreen"
+        component={ProfileSettingsScreen}
+      />
+      <Stack.Screen
+        name="EditUserSingleInfoScreen"
+        component={EditUserSingleInfoScreen}
       />
     </Stack.Navigator>
   );

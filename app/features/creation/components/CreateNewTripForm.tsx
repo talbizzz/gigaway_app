@@ -13,6 +13,7 @@ import { MainStackParams } from "../../../navigation/MainStack";
 import { sharedStyles } from "../../../styles/sharedStyles";
 import { textStyles } from "../../../styles/textStyles";
 import { Trip } from "../../../types/activities/TripType";
+import { Location } from "../../../types/UserType";
 import { uploadNewTrip } from "../utils/uploadNewTrip";
 import { useHandleCreateNewTrip } from "../utils/useHandleCreateNewTrip";
 
@@ -20,12 +21,14 @@ export const CreateNewTripForm = () => {
   const navigation =
     useNavigation<NativeStackNavigationProp<MainStackParams>>();
   const [loading, setLoading] = useState(false);
+
   const {
     tripTitle,
     tripDescription,
     startDate,
     endDate,
     city,
+    country,
     purpose,
     handleFieldChange,
     setMedias,
@@ -37,7 +40,7 @@ export const CreateNewTripForm = () => {
     description: tripDescription,
     startDate,
     endDate,
-    location: { city },
+    location: { city, country },
     purpose,
     medias,
   };
@@ -64,13 +67,13 @@ export const CreateNewTripForm = () => {
         contentContainerStyle={styles.contentContainer}
       >
         <TextField
-          label="Title"
+          label="Title*"
           placeholder="Enter a title"
           value={tripTitle}
           onChangeText={(text) => handleFieldChange("title", text)}
         />
         <TextField
-          label="Description"
+          label="Description*"
           placeholder="Enter activity description"
           multiline
           numberOfLines={1}
@@ -86,6 +89,7 @@ export const CreateNewTripForm = () => {
               handleFieldChange("startDate", date);
             }}
             style={sharedStyles.flex1}
+            maximumDate={new Date()}
           />
           <DateInput
             label="End Date"
@@ -95,11 +99,13 @@ export const CreateNewTripForm = () => {
               handleFieldChange("endDate", date);
             }}
             style={sharedStyles.flex1}
+            minimumDate={startDate ? new Date(startDate) : undefined}
+            maximumDate={new Date()}
           />
         </View>
         <CountryCitySelectorDropDown
           onSelectionChange={(option) => {
-            handleFieldChange("city", option?.value || "");
+            handleFieldChange("location", option as Location);
           }}
           selectedValue={city}
         />

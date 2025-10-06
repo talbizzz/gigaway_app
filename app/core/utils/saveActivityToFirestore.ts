@@ -2,6 +2,7 @@ import { arrayUnion } from "firebase/firestore";
 import { v4 as uuid } from "uuid";
 import { useMainStore } from "../../store/mainStore";
 import { Activity } from "../../types/ActivityType";
+import { Gig } from "../../types/activities/GigType";
 import { Post } from "../../types/activities/PostType";
 import { Review } from "../../types/activities/ReviewType";
 import { Service } from "../../types/activities/ServiceType";
@@ -10,8 +11,8 @@ import { createActivity } from "./editFirestore/createActivity";
 import { editUser } from "./editFirestore/editUser";
 
 export const saveActivityToFirestore = async (
-  activityContent: Review | Trip | Post | Service,
-  activityType: "review" | "trip" | "post" | "service"
+  activityContent: Review | Trip | Post | Service | Gig,
+  activityType: "review" | "trip" | "post" | "service" | "gig"
 ): Promise<Activity> => {
   const state = useMainStore.getState();
   const userId = state.userId;

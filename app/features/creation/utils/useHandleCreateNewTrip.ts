@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Media } from "../../../types/MediaType";
+import { Location } from "../../../types/UserType";
 
 export const useHandleCreateNewTrip = () => {
   const [tripTitle, setTripTitle] = useState("");
@@ -7,9 +8,8 @@ export const useHandleCreateNewTrip = () => {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [city, setCity] = useState("");
-  const [purpose, setPurpose] = useState<"professional" | "personal">(
-    "personal"
-  );
+  const [country, setCountry] = useState("");
+  const [purpose, setPurpose] = useState<"professional" | "personal">();
   const [medias, setMedias] = useState<Media[]>([]);
 
   const handleFieldChange = (
@@ -18,28 +18,31 @@ export const useHandleCreateNewTrip = () => {
       | "description"
       | "startDate"
       | "endDate"
-      | "city"
+      | "location"
       | "purpose",
-    value: string
+    value: string | Location
   ) => {
     switch (field) {
       case "title":
-        setTripTitle(value);
+        setTripTitle(value as string);
         break;
       case "description":
-        setTripDescription(value);
+        setTripDescription(value as string);
         break;
       case "startDate":
-        setStartDate(value);
+        setStartDate(value as string);
         break;
       case "endDate":
-        setEndDate(value);
+        setEndDate(value as string);
         break;
-      case "city":
-        setCity(value);
+      case "location":
+        setCity((value as Location).city || "");
+        setCountry((value as Location).country || "");
         break;
       case "purpose":
-        setPurpose(value as "professional" | "personal");
+        setPurpose(
+          purpose === value ? undefined : (value as "professional" | "personal")
+        );
         break;
       default:
         break;
@@ -61,6 +64,7 @@ export const useHandleCreateNewTrip = () => {
     startDate,
     endDate,
     city,
+    country,
     purpose,
     medias,
     setMedias,

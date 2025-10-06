@@ -151,7 +151,6 @@ const styles = StyleSheet.create({
     flexDirection: "column",
     justifyContent: "flex-start",
     alignItems: "center",
-    flex: 1,
   },
   containerTextField: {
     flexDirection: "row",
@@ -163,7 +162,7 @@ const styles = StyleSheet.create({
     color: colors.dark,
     paddingHorizontal: 10,
     minHeight: 40,
-    flex: 1,
+    width: "100%",
   },
   underline: {
     borderBottomWidth: 2,

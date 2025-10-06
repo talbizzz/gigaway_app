@@ -1,4 +1,4 @@
-import { arrayUnion, deleteField, doc, setDoc } from "firebase/firestore";
+import { arrayRemove, arrayUnion, doc, setDoc } from "firebase/firestore";
 import { v4 as uuid } from "uuid";
 import { editActivity } from "../../../core/utils/editFirestore/editActivity";
 import { db } from "../../../firebase";
@@ -17,6 +17,7 @@ export const uploadActivityLike = async (
     });
   } catch (error) {
     console.error("Error uploading like:", error);
+    throw error;
   }
 };
 
@@ -29,10 +30,11 @@ export const removeActivityLike = async (
       throw new Error("Invalid parameters for removing like");
     }
     await editActivity(activityId, {
-      ["likeIds"]: deleteField(),
+      ["likeIds"]: arrayRemove(userId),
     });
   } catch (error) {
     console.error("Error removing like:", error);
+    throw error;
   }
 };
 
@@ -63,7 +65,10 @@ export const uploadActivityComment = async (
     await editActivity(activityId, {
       ["commentIds"]: arrayUnion(comment.id),
     });
+    
+    return comment;
   } catch (error) {
     console.error("Error uploading comment:", error);
+    throw error;
   }
 };

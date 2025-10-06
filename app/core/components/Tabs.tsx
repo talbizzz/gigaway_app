@@ -38,17 +38,17 @@ export const Tabs = (props: Props) => {
         >
           <ThemeSVG
             name={tab.iconName}
-            width={index === activeIndex ? 28 : 24}
-            height={index === activeIndex ? 28 : 24}
+            width={24}
+            height={24}
             primaryColor={
               index === activeIndex
-                ? theme.colors.background
+                ? hexWithOpacity(theme.colors.medium, 0.7)
                 : hexWithOpacity(theme.colors.medium, 0.7)
             }
             secondaryColor={
               index === activeIndex
                 ? hexWithOpacity(theme.colors.medium, 0.7)
-                : theme.colors.background
+                : "transparent"
             }
           />
         </TouchableOpacity>

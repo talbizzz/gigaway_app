@@ -7,15 +7,8 @@ import {
   getUserProfession,
 } from "../../../store/userSlice";
 import { useStyles } from "../../../styles/theme";
-import { Location } from "../../../types/UserType";
 
-type Props = {
-  userFullName?: string;
-  profession?: string;
-  location?: Location;
-};
-
-export const ProfileScreenUserIntro = (props: Props) => {
+export const ProfileScreenUserIntro = () => {
   const userFullName = useMainStore(getUserFullName);
   const profession = useMainStore(getUserProfession);
   const location = useMainStore(getUserLocation);

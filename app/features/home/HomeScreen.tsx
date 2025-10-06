@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { BarredIconComponent } from "../../core/components/BarredIconComponent";
 import { useMainStore } from "../../store/mainStore";
 import { getUser } from "../../store/userSlice";
 
@@ -6,7 +7,7 @@ export const HomeScreen = () => {
   const user = useMainStore(getUser);
   return (
     <View style={styles.container}>
-      <Text>Home Screen</Text>
+      <BarredIconComponent iconName="Feed" title="Post" />
     </View>
   );
 };

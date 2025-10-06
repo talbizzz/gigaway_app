@@ -1,6 +1,7 @@
 /* This component is generated automatically by generateAssets.py. Do not edit it manually. 
 The component getAsset() helps us to use our theme on the svgs and make importing easier.
 To update please run `npm run generateAssets.ts`*/
+import { useStyles } from "../../styles/theme";
 import React from "react";
 import { SvgProps } from "react-native-svg";
 import ArrowRight from "../../assets/svgs/ArrowRight.svg";
@@ -11,6 +12,7 @@ import Close from "../../assets/svgs/Close.svg";
 import Coffee from "../../assets/svgs/Coffee.svg";
 import Comment from "../../assets/svgs/Comment.svg";
 import DrinkIcon from "../../assets/svgs/DrinkIcon.svg";
+import Edit from "../../assets/svgs/Edit.svg";
 import Eye from "../../assets/svgs/Eye.svg";
 import EyeOff from "../../assets/svgs/EyeOff.svg";
 import Feed from "../../assets/svgs/Feed.svg";
@@ -22,12 +24,16 @@ import Localisation from "../../assets/svgs/Localisation.svg";
 import Mail from "../../assets/svgs/Mail.svg";
 import MapPin from "../../assets/svgs/MapPin.svg";
 import Marketplace from "../../assets/svgs/Marketplace.svg";
+import Mute from "../../assets/svgs/Mute.svg";
 import Plus from "../../assets/svgs/Plus.svg";
+import Post from "../../assets/svgs/Post.svg";
 import Profile from "../../assets/svgs/Profile.svg";
 import Scanner from "../../assets/svgs/Scanner.svg";
 import Schedule from "../../assets/svgs/Schedule.svg";
 import Search from "../../assets/svgs/Search.svg";
-import { useStyles } from "../../styles/theme";
+import Service from "../../assets/svgs/Service.svg";
+import Trip from "../../assets/svgs/Trip.svg";
+import Unmute from "../../assets/svgs/Unmute.svg";
 
 export type SVGName =
   | "ArrowRight"
@@ -38,6 +44,7 @@ export type SVGName =
   | "Coffee"
   | "Comment"
   | "DrinkIcon"
+  | "Edit"
   | "Eye"
   | "EyeOff"
   | "Feed"
@@ -49,11 +56,16 @@ export type SVGName =
   | "Mail"
   | "MapPin"
   | "Marketplace"
+  | "Mute"
   | "Plus"
+  | "Post"
   | "Profile"
   | "Scanner"
   | "Schedule"
-  | "Search";
+  | "Search"
+  | "Service"
+  | "Trip"
+  | "Unmute";
 
 const svgs: {
   [name: string]: React.FC<
@@ -68,6 +80,7 @@ const svgs: {
   Coffee: Coffee,
   Comment: Comment,
   DrinkIcon: DrinkIcon,
+  Edit: Edit,
   Eye: Eye,
   EyeOff: EyeOff,
   Feed: Feed,
@@ -79,11 +92,16 @@ const svgs: {
   Mail: Mail,
   MapPin: MapPin,
   Marketplace: Marketplace,
+  Mute: Mute,
   Plus: Plus,
+  Post: Post,
   Profile: Profile,
   Scanner: Scanner,
   Schedule: Schedule,
   Search: Search,
+  Service: Service,
+  Trip: Trip,
+  Unmute: Unmute,
 };
 
 type Props = {

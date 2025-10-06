@@ -2,13 +2,13 @@ import { useState } from "react";
 import { Media } from "../../../types/MediaType";
 
 export const useHandleCreateNewService = () => {
-  const [serviceTitle, setServiceTitle] = useState("");
-  const [serviceDescription, setServiceDescription] = useState("");
-  const [category, setCategory] = useState("");
-  const [location, setLocation] = useState("");
-  const [isRemote, setIsRemote] = useState(false);
-  const [price, setPrice] = useState("");
-  const [currency, setCurrency] = useState("EUR");
+  const [serviceTitle, setServiceTitle] = useState<string>();
+  const [serviceDescription, setServiceDescription] = useState<string>();
+  const [category, setCategory] = useState<string>();
+  const [location, setLocation] = useState<string>();
+  const [isRemote, setIsRemote] = useState<boolean>();
+  const [price, setPrice] = useState<string>();
+  const [currency, setCurrency] = useState<string>("EUR");
   const [medias, setMedias] = useState<Media[]>([]);
 
   const handleFieldChange = (
@@ -20,7 +20,7 @@ export const useHandleCreateNewService = () => {
       | "price"
       | "currency"
       | "isRemote",
-    value: string | boolean
+    value: string | boolean | undefined
   ) => {
     switch (field) {
       case "title":
@@ -30,7 +30,7 @@ export const useHandleCreateNewService = () => {
         setServiceDescription(value as string);
         break;
       case "category":
-        setCategory(value as string);
+        setCategory(category === value ? undefined : (value as string));
         break;
       case "location":
         setLocation(value as string);
@@ -50,6 +50,7 @@ export const useHandleCreateNewService = () => {
   };
 
   return {
+    // fields
     serviceTitle,
     serviceDescription,
     category,
@@ -58,6 +59,8 @@ export const useHandleCreateNewService = () => {
     price,
     currency,
     medias,
+
+    // setters
     setMedias,
     handleFieldChange,
   };

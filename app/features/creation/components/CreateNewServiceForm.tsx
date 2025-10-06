@@ -47,17 +47,26 @@ export const CreateNewServiceForm = (props: Props) => {
     medias,
   } = useHandleCreateNewService();
 
-  const newService: Service = {
-    title: serviceTitle,
-    description: serviceDescription,
-    category: category || undefined,
-    location: isRemote ? "remote" : location ? { city: location } : undefined,
-    price: price ? parseFloat(price) : undefined,
-    currency: currency || undefined,
-  };
-
   const handleUploadNewService = async () => {
-    console.log("Uploading new service:", newService);
+    if (
+      !serviceTitle ||
+      !serviceDescription ||
+      !category ||
+      (price && !currency) ||
+      (!isRemote && !location) ||
+      loading
+    ) {
+      return;
+    }
+
+    const newService: Service = {
+      title: serviceTitle,
+      description: serviceDescription,
+      category: category,
+      location: isRemote ? "remote" : location ? { city: location } : undefined,
+      price: price ? parseFloat(price) : undefined,
+      currency: price ? currency || undefined : undefined,
+    };
     setLoading(true);
     try {
       await uploadNewService(newService, medias);
@@ -70,7 +79,12 @@ export const CreateNewServiceForm = (props: Props) => {
   };
 
   const submitButtonDisabled =
-    !serviceTitle || !serviceDescription || !serviceCategories;
+    !serviceTitle ||
+    !serviceDescription ||
+    !category ||
+    (!isRemote && !location) ||
+    (price && !currency) ||
+    loading;
 
   return (
     <>
@@ -79,13 +93,13 @@ export const CreateNewServiceForm = (props: Props) => {
         contentContainerStyle={styles.contentContainer}
       >
         <TextField
-          label="Service Title"
+          label="Service Title*"
           placeholder="Enter your service title"
           value={serviceTitle}
           onChangeText={(text) => handleFieldChange("title", text)}
         />
         <TextField
-          label="Description"
+          label="Description*"
           placeholder="Describe your service in detail"
           multiline
           numberOfLines={4}
@@ -93,14 +107,14 @@ export const CreateNewServiceForm = (props: Props) => {
           onChangeText={(text) => handleFieldChange("description", text)}
         />
         <DropdownInput
-          label="Category"
+          label="Category*"
           placeholder="Select a category"
           optionsList={serviceCategories?.map((cat) => ({
             label: cat,
             value: cat.toLowerCase(),
           }))}
           onSelectionChange={(option) => {
-            handleFieldChange("category", option?.value || "");
+            handleFieldChange("category", option?.value);
           }}
           selectedValue={category}
           style={sharedStyles.flex1}
@@ -142,6 +156,7 @@ export const CreateNewServiceForm = (props: Props) => {
             }}
             selectedValue={currency}
             style={sharedStyles.flex1}
+            clearSelectionDisabled
           />
         </View>
         <AddNewMediaComponent

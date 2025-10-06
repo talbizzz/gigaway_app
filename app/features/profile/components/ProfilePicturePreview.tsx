@@ -1,4 +1,5 @@
-import { ImageBackground, StyleSheet, View } from "react-native";
+import { StyleSheet, View, ViewStyle } from "react-native";
+import { ImageComponent } from "../../../core/components/ImageComponent";
 import { ThemeSVG } from "../../../core/components/ThemeSVG";
 import { sharedStyles } from "../../../styles/sharedStyles";
 import { useStyles } from "../../../styles/theme";
@@ -7,6 +8,7 @@ type Props = {
   profilePictureUrl?: string;
   width?: number;
   height?: number;
+  style?: ViewStyle | ViewStyle[];
 };
 
 export const ProfilePicturePreview = (props: Props) => {
@@ -18,16 +20,19 @@ export const ProfilePicturePreview = (props: Props) => {
       style={[
         styles.profilePictureContainer,
         {
-          width: props.width ? (props.width * 4) / 3 : 80,
-          height: props.height ? (props.height * 4) / 3 : 80,
+          width: props.width ? props.width : 80,
+          height: props.height ? props.height : 80,
         },
         sharedStyles.shadow,
+        props.style,
       ]}
     >
       {profilePictureUrl ? (
-        <ImageBackground
-          source={{ uri: profilePictureUrl }}
-          style={{ width: props.width || 60, height: props.height || 60 }}
+        <ImageComponent
+          uri={profilePictureUrl}
+          width={props.width || 80}
+          height={props.height || 80}
+          backgroundColor={theme.colors.background}
         />
       ) : (
         <ThemeSVG

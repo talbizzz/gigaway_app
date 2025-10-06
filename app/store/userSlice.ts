@@ -34,7 +34,7 @@ export const getUserId = (state: State) => {
   return state.userId;
 };
 export const getUserFullName = (state: State) => {
-  return `${state?.user?.personalInfo.name} ${state?.user?.personalInfo.familyName}`;
+  return state?.user?.personalInfo.name;
 };
 export const getUserProfession = (state: State) => {
   return state.user?.personalInfo.profession;
@@ -47,11 +47,7 @@ export const getUserProfilePicture = (state: State) => {
 };
 
 export const getAmountPosts = (state: State) => {
-  return state.user?.linkedIds?.postIds?.length ?? 0;
-};
-
-export const getAmountGigs = (state: State) => {
-  return state.user?.linkedIds?.gigIds?.length ?? 0;
+  return state.user?.linkedIds?.activityIds?.length ?? 0;
 };
 
 export const getAmountFollowers = (state: State) => {

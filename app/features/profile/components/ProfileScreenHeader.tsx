@@ -23,13 +23,7 @@ export const ProfileScreenHeader = (props: Props) => {
         <ProfilePicturePreview
           profilePictureUrl={user.profileDetails?.profilePictureUrl}
         />
-        <ProfileScreenUserIntro
-          userFullName={
-            user.personalInfo.name + " " + user.personalInfo.familyName
-          }
-          profession={user.personalInfo.profession}
-          location={user.personalInfo.location}
-        />
+        <ProfileScreenUserIntro />
       </View>
       <View
         style={[
@@ -38,7 +32,7 @@ export const ProfileScreenHeader = (props: Props) => {
         ]}
       />
       <ProfileScreenUserStats
-        postsIds={user.linkedIds?.postIds}
+        postsIds={user.linkedIds?.activityIds}
         followersIds={user.linkedIds?.followersIds}
         followingIds={user.linkedIds?.folowingIds}
       />

@@ -1,13 +1,14 @@
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useState } from "react";
-import { StyleSheet, Text } from "react-native";
-import { ScrollView } from "react-native-gesture-handler";
+import { ScrollView, StyleSheet } from "react-native";
 import { Tabs } from "../../core/components/Tabs";
 import { SVGName } from "../../core/components/ThemeSVG";
 import { TabNavigatorParams } from "../../navigation/TabNavigator";
 import { useStyles } from "../../styles/theme";
+import { ActivityType } from "../../types/ActivityType";
+import { ActivitiesFeed } from "./components/ActivitiesFeed";
 import { ProfileScreenHeader } from "./components/ProfileScreenHeader";
-import { UserPersonalFeed } from "./components/UserPersonalFeed";
+import { useHandleGetUserActivities } from "./utils/useHandleGetUserActivities";
 import { useHandleGetUserInfo } from "./utils/useHandleGetUserInfo";
 
 export type ProfileScreenParams = {
@@ -16,23 +17,36 @@ export type ProfileScreenParams = {
 
 type Props = NativeStackScreenProps<TabNavigatorParams, "ProfileScreen">;
 
+const tabs: {
+  name: string;
+  iconName: SVGName;
+}[] = [
+  {
+    name: "Post",
+    iconName: "Post",
+  },
+  {
+    name: "Gig",
+    iconName: "Schedule",
+  },
+  {
+    name: "Trip",
+    iconName: "Trip",
+  },
+  {
+    name: "Service",
+    iconName: "Service",
+  },
+];
+
 export const ProfileScreen = (props: Props) => {
   const userId = props.route.params?.userId;
   const user = useHandleGetUserInfo(userId);
   const theme = useStyles();
-  const tabs: {
-    name: string;
-    iconName: SVGName;
-  }[] = [
-    {
-      name: "Feed",
-      iconName: "Feed",
-    },
-    {
-      name: "Gigs",
-      iconName: "Schedule",
-    },
-  ];
+  const { activitiesByType, loading } = useHandleGetUserActivities(
+    user?.linkedIds?.activityIds
+  );
+
   const [activeTabIndex, setActiveTabIndex] = useState(0);
   const activeTab = tabs[activeTabIndex];
 
@@ -40,20 +54,6 @@ export const ProfileScreen = (props: Props) => {
     return null;
   }
 
-  const renderTabContent = () => {
-    switch (activeTab.name) {
-      case "Feed":
-        return <UserPersonalFeed />;
-      case "Gigs":
-        return (
-          <Text style={theme.fontStyles.body}>
-            Gigs content for {user.personalInfo.name}
-          </Text>
-        );
-      default:
-        return <Text style={theme.fontStyles.body}>No content available</Text>;
-    }
-  };
   return (
     <ScrollView
       style={{ backgroundColor: theme.colors.background }}
@@ -66,7 +66,13 @@ export const ProfileScreen = (props: Props) => {
     >
       <ProfileScreenHeader user={user} />
       <Tabs tabs={tabs} onTabChange={setActiveTabIndex} />
-      {renderTabContent()}
+      <ActivitiesFeed
+        activities={
+          activitiesByType[activeTab?.name?.toLowerCase() as ActivityType]
+        }
+        iconName={activeTab.iconName}
+        title={activeTab.name}
+      />
     </ScrollView>
   );
 };

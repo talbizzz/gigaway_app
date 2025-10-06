@@ -1,65 +1,47 @@
 import React from "react";
-import {
-  StyleSheet,
-  Text,
-  TextStyle,
-  TouchableOpacity,
-  TouchableOpacityProps,
-} from "react-native";
-import { colors } from "../../../styles/colors";
-import { sharedStyles } from "../../../styles/sharedStyles";
-import { textStyles } from "../../../styles/textStyles";
-import { SVGName } from "../ThemeSVG";
-import { IconButton } from "./IconButton";
+import { StyleSheet, Text, ViewStyle } from "react-native";
+import { useStyles } from "../../../styles/theme";
+import { SVGName, ThemeSVG } from "../ThemeSVG";
+import { CustomButton, CustomButtonProps } from "./CustomButton";
 
-type Props = {
+export type TextButtonProps = {
   title: string;
   loading?: boolean;
   color?: string;
+  style?: ViewStyle;
   icon?: SVGName;
-  textStyle?: TextStyle;
-  iconSize?: number;
-  underline?: boolean;
+  underlined?: boolean;
   noPadding?: boolean;
-} & TouchableOpacityProps;
+} & CustomButtonProps;
 
-export const TextButton = (props: Props) => {
+export const TextButton = (props: TextButtonProps) => {
+  const theme = useStyles();
   return (
-    <TouchableOpacity
+    <CustomButton
       {...props}
       disabled={props.loading || props.disabled}
-      style={[
-        styles.container,
-        props.style,
-        props.loading || props.disabled ? styles.disabled : null,
-        props.noPadding ? { paddingHorizontal: 0, paddingVertical: 0 } : null,
-      ]}
+      style={[styles.container, props.style]}
     >
       <Text
         style={[
-          textStyles.button,
+          props.underlined ? styles.textUnderline : null,
+          theme.fontStyles.button,
+          props.color ? { color: props.color } : { color: theme.colors.white },
+          props.noPadding ? null : { marginHorizontal: 20 },
           styles.text,
-          props.textStyle,
-          props.color ? { color: props.color } : { color: colors.white },
-          props.underline
-            ? {
-                ...sharedStyles.textUnderlined,
-                borderBottomColor: props.color ? props.color : colors.white,
-              }
-            : null,
         ]}
       >
         {props.title}
       </Text>
       {props.icon && (
-        <IconButton
-          icon={props.icon}
-          size={props.iconSize ?? 20}
-          primaryColor={props.color}
-          disabled
+        <ThemeSVG
+          name={props.icon}
+          width={20}
+          height={20}
+          primaryColor={props.color ?? theme.colors.white}
         />
       )}
-    </TouchableOpacity>
+    </CustomButton>
   );
 };
 
@@ -68,13 +50,12 @@ const styles = StyleSheet.create({
     minHeight: 50,
     borderRadius: 50,
     justifyContent: "center",
-    flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 20,
-    gap: 10,
+    flexDirection: "row",
   },
   text: {
     textAlign: "center",
   },
   disabled: { opacity: 0.3 },
+  textUnderline: { textDecorationLine: "underline" },
 });

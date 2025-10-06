@@ -1,10 +1,11 @@
 import * as ImagePicker from "expo-image-picker";
 import React from "react";
-import { StyleSheet, View, ViewStyle } from "react-native";
+import { StyleSheet, ViewStyle } from "react-native";
 import { useStyles } from "../../styles/theme";
 import { Media } from "../../types/MediaType";
 import { hexWithOpacity } from "../utils/helpers";
 import { MediaPreview } from "./MediaPreview";
+import { CustomButton } from "./buttons/CustomButton";
 import { TextButton } from "./buttons/TextButton";
 
 type Props = {
@@ -45,24 +46,25 @@ export const AddNewMediaComponent = (props: Props) => {
   };
 
   return (
-    <View
+    <CustomButton
       style={[
         styles.container,
         {
-          borderColor: theme.colors.white,
-          backgroundColor: theme.colors.light,
+          borderColor: theme.colors.light,
+          backgroundColor: hexWithOpacity(theme.colors.light, 0.1),
         },
         props.style,
       ]}
+      onPress={pickImage}
     >
       <TextButton
         title={props.placeholder || "Add Media"}
-        onPress={pickImage}
         color={hexWithOpacity(theme.colors.medium, 0.7)}
         icon="Plus"
+        onPress={pickImage}
       />
       {medias.length > 0 && <MediaPreview medias={medias} />}
-    </View>
+    </CustomButton>
   );
 };
 

@@ -95,6 +95,7 @@ export const BottomSheetWrapper = ({
             {
               backgroundColor: theme.colors.background,
               borderTopColor: theme.colors.light,
+              paddingBottom: 10 + buttonBottom,
             },
           ]}
         >
@@ -120,7 +121,6 @@ const styles = StyleSheet.create({
 
     opacity: 1,
     zIndex: 1,
-    paddingBottom: 30,
     paddingTop: 10,
   },
   header: {

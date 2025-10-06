@@ -56,6 +56,7 @@ export const Footer = (props: Props) => {
                     }
                   : {}
               }
+              secondaryColor="transparent"
               bgColor={item?.type === "cta" ? colors.primary : colors.primary}
               onPress={item?.onPress}
             />

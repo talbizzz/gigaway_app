@@ -3,6 +3,7 @@ import React from "react";
 import Header from "../../core/components/Header";
 import { MainStackParams } from "../../navigation/MainStack";
 import { ActivityType } from "../../types/ActivityType";
+import { CreateNewGigForm } from "./components/CreateNewGigForm";
 import { CreateNewPostForm } from "./components/CreateNewPostForm";
 import { CreateNewServiceForm } from "./components/CreateNewServiceForm";
 import { CreateNewTripForm } from "./components/CreateNewTripForm";
@@ -19,11 +20,13 @@ export const CreateNewActivityScreen = (props: Props) => {
   const getTitle = () => {
     switch (type) {
       case "trip":
-        return "Create New Trip";
+        return "Add a Trip";
       case "post":
-        return "Create New Post";
+        return "Add a Post";
       case "service":
-        return "Create New Service";
+        return "Add a Service";
+      case "gig":
+        return "Add a Gig";
       default:
         return "Create New Activity";
     }
@@ -37,6 +40,8 @@ export const CreateNewActivityScreen = (props: Props) => {
         return <CreateNewPostForm />;
       case "service":
         return <CreateNewServiceForm />;
+      case "gig":
+        return <CreateNewGigForm />;
       default:
         return <></>; // Handle other types or show an error
     }

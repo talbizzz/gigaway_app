@@ -1,18 +1,16 @@
 import React, { useRef, useState } from "react";
 import {
   Dimensions,
-  Image,
   NativeScrollEvent,
   NativeSyntheticEvent,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 import { useStyles } from "../../styles/theme";
 import { Media } from "../../types/MediaType";
 import { hexWithOpacity } from "../utils/helpers";
-import { VideoPlayer } from "./VideoPlayer";
+import { SingleMediaDisplay } from "./SingleMediaDisplay";
 
 type Props = {
   medias: Media[];
@@ -28,7 +26,6 @@ export const MediaDisplay = (props: Props) => {
 
   const { width: screenWidth } = Dimensions.get("window");
   const mediaWidth = screenWidth;
-  const mediaHeight = mediaWidth / aspectRatio;
 
   if (!medias || medias.length === 0) {
     return null;
@@ -40,38 +37,10 @@ export const MediaDisplay = (props: Props) => {
     setCurrentIndex(index);
   };
 
-  const renderMedia = (media: Media) => {
-    if (media.type === "video") {
-      return (
-        <VideoPlayer
-          videoSource={media.uri}
-          width={mediaWidth}
-          height={mediaHeight}
-          autoplay={false}
-          muted={true}
-          loop={true}
-          hideNativeControls={false}
-        />
-      );
-    }
-
-    return (
-      <Image
-        source={{ uri: media.uri }}
-        style={[
-          styles.media,
-          {
-            width: mediaWidth,
-            height: mediaHeight,
-          },
-        ]}
-        resizeMode="cover"
-      />
-    );
-  };
-
   return (
-    <View style={styles.container}>
+    <View
+      style={[styles.container, { backgroundColor: theme.colors.background }]}
+    >
       <ScrollView
         ref={scrollViewRef}
         horizontal
@@ -83,7 +52,11 @@ export const MediaDisplay = (props: Props) => {
       >
         {medias.map((media) => (
           <View key={media.id} style={styles.mediaContainer}>
-            {renderMedia(media)}
+            <SingleMediaDisplay
+              media={media}
+              mediaWidth={mediaWidth}
+              aspectRatio={aspectRatio}
+            />
           </View>
         ))}
       </ScrollView>
@@ -107,15 +80,6 @@ export const MediaDisplay = (props: Props) => {
           ))}
         </View>
       )}
-
-      {/* Counter */}
-      {showCounter && medias.length > 1 && (
-        <View style={styles.counterContainer}>
-          <Text style={[theme.fontStyles.small, { color: theme.colors.white }]}>
-            {currentIndex + 1}/{medias.length}
-          </Text>
-        </View>
-      )}
     </View>
   );
 };
@@ -124,15 +88,10 @@ const styles = StyleSheet.create({
   container: {
     position: "relative",
   },
-  scrollView: {
-    flex: 1,
-  },
+  scrollView: {},
   mediaContainer: {
     justifyContent: "center",
     alignItems: "center",
-  },
-  media: {
-    backgroundColor: "#f0f0f0",
   },
   paginationContainer: {
     position: "absolute",

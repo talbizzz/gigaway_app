@@ -29,6 +29,7 @@ type Props = Omit<
   placeholder?: string;
   selectedValue?: string;
   disabled?: boolean;
+  clearSelectionDisabled?: boolean;
 };
 
 export const DropdownInput = ({
@@ -36,6 +37,7 @@ export const DropdownInput = ({
   onSelectionChange,
   placeholder = "Select an option",
   selectedValue,
+  clearSelectionDisabled,
   ...textFieldProps
 }: Props) => {
   const [searchValue, setSearchValue] = useState("");
@@ -44,28 +46,32 @@ export const DropdownInput = ({
       ? optionsList.filter((option) => option.value !== selectedValue)
       : optionsList.filter(
           (option) =>
-            option.value.toLowerCase().includes(searchValue.toLowerCase()) &&
-            option.value !== selectedValue
+            option.label.toLowerCase().includes(searchValue.toLowerCase()) &&
+            option.label !== selectedValue
         );
 
   const [isVisible, setIsVisible] = useState(false);
-  const [selectedOption, setSelectedOption] = useState<DropdownOption | null>(
+  const [selectedOption, setSelectedOption] = useState<
+    DropdownOption | undefined
+  >(
     selectedValue
-      ? optionsList.find((option) => option.value === selectedValue) || null
-      : null
+      ? optionsList.find((option) => option.value === selectedValue) ||
+          undefined
+      : undefined
   );
 
-  const handleSelectOption = (option: DropdownOption) => {
+  const handleSelectOption = (option: DropdownOption | undefined) => {
+    if (selectedOption?.value === option?.value && !clearSelectionDisabled) {
+      setSelectedOption(undefined);
+      onSelectionChange?.(undefined);
+      setIsVisible(false);
+      setSearchValue("");
+      return;
+    }
     setSelectedOption(option);
     setIsVisible(false);
     onSelectionChange?.(option);
     setSearchValue("");
-  };
-
-  const handleClearSelection = () => {
-    setSelectedOption(null);
-    setIsVisible(false);
-    onSelectionChange?.(undefined);
   };
 
   const renderOption = ({ item }: { item: DropdownOption }) => (
@@ -81,15 +87,21 @@ export const DropdownInput = ({
   const handleModalClose = () => {
     setIsVisible(false);
     setSearchValue("");
-    setSelectedOption(null);
   };
 
   useEffect(() => {
     return () => {
       setSearchValue("");
-      setSelectedOption(null);
+      setSelectedOption(undefined);
     };
   }, []);
+
+  const handleOpenDropdown = () => {
+    console.log("Dropdown clicked");
+    if (!textFieldProps.disabled) {
+      setIsVisible(true);
+    }
+  };
 
   return (
     <View>
@@ -98,8 +110,9 @@ export const DropdownInput = ({
         value={selectedOption?.label || ""}
         placeholder={placeholder}
         editable={false}
-        onClick={() => setIsVisible(true)}
+        onClick={handleOpenDropdown}
         disabled={textFieldProps.disabled || false}
+        labelToTheLeft
       />
 
       <Modal
@@ -111,7 +124,7 @@ export const DropdownInput = ({
         <Pressable style={styles.modalOverlay} onPress={handleModalClose}>
           <View style={styles.modalContainer}>
             <View style={styles.dropdownHeader}>
-              <Text style={styles.headerText}>Select an option</Text>
+              <Text style={styles.headerText}>{placeholder}</Text>
               <TouchableOpacity
                 style={styles.closeButton}
                 onPress={handleModalClose}

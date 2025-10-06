@@ -1,6 +1,9 @@
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { StyleSheet, View } from "react-native";
 import { MainButton } from "../../../core/components/buttons/MainButton";
 import { hexWithOpacity } from "../../../core/utils/helpers";
+import { MainStackParams } from "../../../navigation/MainStack";
 import { useStyles } from "../../../styles/theme";
 
 export type Props = {
@@ -11,6 +14,9 @@ export const ProfileScreenActionButton = (props: Props) => {
   const userId = props.userId;
   const theme = useStyles();
 
+  const navigation =
+    useNavigation<NativeStackNavigationProp<MainStackParams>>();
+
   return (
     <View style={styles.container}>
       {!userId ? (
@@ -18,7 +24,7 @@ export const ProfileScreenActionButton = (props: Props) => {
           <MainButton
             title="Edit Profile"
             onPress={() => {
-              // Handle edit profile action
+              navigation.navigate("ProfileSettingsScreen");
             }}
             backgroundColor={theme.colors.primary}
             textColor={theme.colors.white}

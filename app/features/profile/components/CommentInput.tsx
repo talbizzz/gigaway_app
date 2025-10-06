@@ -59,7 +59,7 @@ export const CommentInput = (props: Props) => {
             styles.textInput,
             {
               borderColor: hexWithOpacity(theme.colors.light, 0.8),
-              backgroundColor: hexWithOpacity(theme.colors.light, 0.3),
+              backgroundColor: hexWithOpacity(theme.colors.background, 1),
               color: theme.colors.dark,
             },
           ]}
@@ -73,13 +73,15 @@ export const CommentInput = (props: Props) => {
           blurOnSubmit={false}
           textAlignVertical="top"
         />
-        <IconButton
-          icon="ArrowRight"
-          size={20}
-          primaryColor={theme.colors.primary}
-          disabled={isSubmitting || !canSubmit}
-          onPress={handleSubmitComment}
-        />
+        {(canSubmit || isSubmitting) && (
+          <IconButton
+            icon="ArrowRight"
+            size={20}
+            primaryColor={theme.colors.medium}
+            disabled={isSubmitting || !canSubmit}
+            onPress={handleSubmitComment}
+          />
+        )}
       </View>
     </View>
   );
@@ -95,7 +97,7 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: "row",
     alignItems: "center",
-    width: "100%",
+    width: "85%",
   },
   textInput: {
     borderRadius: 15,
@@ -104,6 +106,6 @@ const styles = StyleSheet.create({
     paddingTop: 15,
     paddingBottom: 20,
     textAlignVertical: "center",
-    width: "75%",
+    flexGrow: 1,
   },
 });
