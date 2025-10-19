@@ -1,10 +1,8 @@
 import React, { ForwardedRef, useState } from "react";
 import {
   KeyboardTypeOptions,
-  NativeSyntheticEvent,
   StyleSheet,
   TextInput,
-  TextInputFocusEventData,
   TextInputProps,
   View,
   ViewStyle,
@@ -25,11 +23,11 @@ export type keyboardType = KeyboardTypeOptions | undefined;
 export const SearchBar = React.forwardRef(
   (props: SearchBarProps, ref: ForwardedRef<TextInput>) => {
     const [focused, setFocused] = useState(false);
-    const handleFocus = (e: NativeSyntheticEvent<TextInputFocusEventData>) => {
+    const handleFocus = (e: any) => {
       setFocused(true);
       props.onFocus?.(e);
     };
-    const handleBlur = (e: NativeSyntheticEvent<TextInputFocusEventData>) => {
+    const handleBlur = (e: any) => {
       setFocused(false);
       props.onBlur?.(e);
     };

@@ -12,10 +12,11 @@ import { ProfileScreenUserStats } from "./ProfileScreenUserStats";
 
 type Props = {
   user: User;
+  isOwnProfile?: boolean;
 };
 
 export const ProfileScreenHeader = (props: Props) => {
-  const { user } = props;
+  const { user, isOwnProfile } = props;
   const theme = useStyles();
   return (
     <View style={[styles.container]}>
@@ -23,7 +24,7 @@ export const ProfileScreenHeader = (props: Props) => {
         <ProfilePicturePreview
           profilePictureUrl={user.profileDetails?.profilePictureUrl}
         />
-        <ProfileScreenUserIntro />
+        <ProfileScreenUserIntro user={user} />
       </View>
       <View
         style={[
@@ -40,7 +41,7 @@ export const ProfileScreenHeader = (props: Props) => {
       <ProfileScreenUserAvailability
         userAvailabilityFlags={user.availabilityFlags}
       />
-      <ProfileScreenActionButton />
+      <ProfileScreenActionButton userId={!isOwnProfile ? user.id : undefined} />
       <View
         style={[
           sharedStyles.dividerView,

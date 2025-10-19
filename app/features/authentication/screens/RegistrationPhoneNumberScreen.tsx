@@ -3,29 +3,44 @@ import { RegistrationScreensWrapper } from "../components/RegistrationScreensWra
 
 import { useEffect, useState } from "react";
 import { CountryItem, CountryPicker } from "react-native-country-codes-picker";
-import { TouchableOpacity } from "react-native-gesture-handler";
+import { CustomButton } from "../../../core/components/buttons/CustomButton";
 import { TextField } from "../../../core/components/textInput/TextField";
-import { RegistrationFlag } from "../../../store/registrationSlice";
+import { useMainStore } from "../../../store/mainStore";
+import {
+  getRegistrationFlagValue,
+  RegistrationFlag,
+} from "../../../store/registrationSlice";
 import { colors } from "../../../styles/colors";
-import { textStyles } from "../../../styles/textStyles";
+import { useStyles } from "../../../styles/theme";
 import { ScreenNames } from "../utils/handleSubmitScreen";
 
 export const RegistrationPhoneNumberScreen = () => {
-  const [phoneNumber, setPhoneNumber] = useState("");
-  const [countryCode, setCountryCode] = useState("+49");
+  const zustandValue = useMainStore((state) =>
+    getRegistrationFlagValue(state, "phoneNumber")
+  );
+  const [phoneNumber, setPhoneNumber] = useState(
+    zustandValue.phoneNumber || ""
+  );
+  const [countryCode, setCountryCode] = useState(
+    zustandValue.countryCode || "+49"
+  );
   const [nextButtonDisabled, setNextButtonDisabled] = useState(true);
   const [showCountryPicker, setShowCountryPicker] = useState(false);
+  const theme = useStyles();
 
   const handleNext = () => {
     return {
       screenName: ScreenNames.phoneNumber,
       modifiedRegistrationFlag: "phoneNumber" as RegistrationFlag,
-      flagValue: phoneNumber,
+      flagValue: {
+        countryCode,
+        phoneNumber,
+      },
     };
   };
 
   useEffect(() => {
-    if (phoneNumber.length > 0) {
+    if (phoneNumber.length > 6) {
       setNextButtonDisabled(false);
     }
   }, [phoneNumber]);
@@ -37,14 +52,28 @@ export const RegistrationPhoneNumberScreen = () => {
       nextButtonDisabled={nextButtonDisabled}
     >
       <View style={styles.container}>
-        <TouchableOpacity
-          style={styles.countryCodeContainer}
+        <CustomButton
+          style={[
+            styles.countryCodeContainer,
+            {
+              backgroundColor: theme.colors.primary,
+            },
+          ]}
           onPress={() => setShowCountryPicker(true)}
         >
-          <Text style={styles.countryCodeText}>{countryCode}</Text>
-        </TouchableOpacity>
+          <Text
+            style={[
+              styles.countryCodeText,
+              theme.fontStyles.numbers,
+              {
+                color: theme.colors.background,
+              },
+            ]}
+          >
+            {countryCode}
+          </Text>
+        </CustomButton>
         <TextField
-          textToTheCenter
           placeholder="1234567890"
           value={phoneNumber}
           onChangeText={setPhoneNumber}
@@ -53,6 +82,7 @@ export const RegistrationPhoneNumberScreen = () => {
         />
       </View>
       <CountryPicker
+        onBackdropPress={() => setShowCountryPicker(false)}
         show={showCountryPicker}
         pickerButtonOnPress={(item: CountryItem) => {
           setCountryCode(item.dial_code);
@@ -82,16 +112,14 @@ const styles = StyleSheet.create({
     fontSize: 24,
   },
   countryCodeContainer: {
-    padding: 10,
-    backgroundColor: colors.light,
+    paddingHorizontal: 20,
     borderRadius: 5,
-    marginBottom: 10,
+    alignSelf: "stretch",
+    alignItems: "center",
+    justifyContent: "center",
   },
   textField: {
     flex: 1,
   },
-  countryCodeText: {
-    ...textStyles.small,
-    color: colors.white,
-  },
+  countryCodeText: {},
 });

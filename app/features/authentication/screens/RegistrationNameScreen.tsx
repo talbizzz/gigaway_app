@@ -2,12 +2,19 @@ import { useEffect, useState } from "react";
 import { StyleSheet } from "react-native";
 import { TextField } from "../../../core/components/textInput/TextField";
 
-import { RegistrationFlag } from "../../../store/registrationSlice";
+import { useMainStore } from "../../../store/mainStore";
+import {
+  getRegistrationFlagValue,
+  RegistrationFlag,
+} from "../../../store/registrationSlice";
 import { RegistrationScreensWrapper } from "../components/RegistrationScreensWrapper";
 import { ScreenNames } from "../utils/handleSubmitScreen";
 
 export const RegistrationNameScreen = () => {
-  const [name, setName] = useState("");
+  const zustandName = useMainStore((state) =>
+    getRegistrationFlagValue(state, "name")
+  );
+  const [name, setName] = useState(zustandName);
   const [nameError, setNameError] = useState(false);
   const [nextButtonDisabled, setNextButtonDisabled] = useState(true);
 
@@ -41,8 +48,8 @@ export const RegistrationNameScreen = () => {
       nextButtonDisabled={nextButtonDisabled}
     >
       <TextField
-        textToTheCenter
-        placeholder="John"
+        autoFocus
+        placeholder="John Doe"
         value={name}
         onChangeText={setName}
         errorMessage={nameError ? errorMessage : undefined}

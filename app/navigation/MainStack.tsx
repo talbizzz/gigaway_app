@@ -9,6 +9,10 @@ import {
   CommentsScreenParams,
 } from "../features/profile/components/CommentsScreen";
 import {
+  UsersScreen,
+  UsersScreenParams,
+} from "../features/profile/UsersScreen";
+import {
   EditUserSingleInfoScreen,
   EditUserSingleInfoScreenParams,
 } from "../features/settings/EditUserSingleInfoScreen";
@@ -23,6 +27,7 @@ export type MainStackParams = {
   CommentsScreen: CommentsScreenParams;
   ProfileSettingsScreen: undefined;
   EditUserSingleInfoScreen: EditUserSingleInfoScreenParams;
+  UsersScreen: UsersScreenParams;
 };
 
 const Stack = createNativeStackNavigator<MainStackParams>();
@@ -69,6 +74,7 @@ export const MainStack = () => {
         name="EditUserSingleInfoScreen"
         component={EditUserSingleInfoScreen}
       />
+      <Stack.Screen name="UsersScreen" component={UsersScreen} />
     </Stack.Navigator>
   );
 };

@@ -1,21 +1,22 @@
 import { ImageBackground, StyleSheet, Text, View } from "react-native";
 import { MainButton } from "../../../core/components/buttons/MainButton";
 import Header from "../../../core/components/Header";
-import { ViewContainer } from "../../../core/components/ViewContainer";
 import getAsset from "../../../core/utils/getAsset";
 import { hexWithOpacity } from "../../../core/utils/helpers";
 import { useAuthenticationNavigation } from "../../../navigation/utils/useHandleNavigation";
 import { colors } from "../../../styles/colors";
 import { textStyles } from "../../../styles/textStyles";
+import { useStyles } from "../../../styles/theme";
 
 export const LoginMethodScreen = () => {
   const navigation = useAuthenticationNavigation();
   const handleEmailLogin = () => {
     navigation.navigate("LoginEmailScreen");
   };
+  const theme = useStyles();
 
   return (
-    <ViewContainer>
+    <>
       <Header
         headerTransparent
         firstButtonLeft={{
@@ -34,31 +35,29 @@ export const LoginMethodScreen = () => {
       >
         <View style={styles.backgroundScreen} />
         <View style={styles.innerTopContainer}>
-          <Text style={[textStyles.h1, styles.text]}>Digital Tickets</Text>
+          <Text style={[textStyles.h1, styles.text]}>Gig away</Text>
           <Text style={[textStyles.h2, styles.text]}>
-            Shop, Scan, Save the planet.
+            Connect with artists from everywhere
           </Text>
         </View>
         <View style={styles.innerBottomContainer}>
           <View style={styles.buttonsContainer}>
             <MainButton
               title={"Continue with Google"}
-              color={"white"}
               iconName={"GoogleLogo"}
               bordersRounded
             />
             <MainButton
               title={"Continue with Email"}
-              color={"white"}
               iconName={"Mail"}
-              iconPrimaryColor={hexWithOpacity(colors.black, 0.5)}
+              iconPrimaryColor={theme.colors.white}
               onPress={handleEmailLogin}
               bordersRounded
             />
           </View>
         </View>
       </ImageBackground>
-    </ViewContainer>
+    </>
   );
 };
 

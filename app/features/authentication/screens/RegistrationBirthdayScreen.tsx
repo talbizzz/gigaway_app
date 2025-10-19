@@ -7,7 +7,11 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { RegistrationFlag } from "../../../store/registrationSlice";
+import { useMainStore } from "../../../store/mainStore";
+import {
+  getRegistrationFlagValue,
+  RegistrationFlag,
+} from "../../../store/registrationSlice";
 import { colors } from "../../../styles/colors";
 import { textStyles } from "../../../styles/textStyles";
 import { useStyles } from "../../../styles/theme";
@@ -15,7 +19,10 @@ import { RegistrationScreensWrapper } from "../components/RegistrationScreensWra
 import { ScreenNames } from "../utils/handleSubmitScreen";
 
 export const RegistrationBirthdayScreen = () => {
-  const [date, setDate] = useState<string>();
+  const zustandValue = useMainStore((state) =>
+    getRegistrationFlagValue(state, "birthday")
+  );
+  const [date, setDate] = useState<string>(zustandValue);
   const [showPicker, setShowPicker] = useState(false);
   const theme = useStyles();
 

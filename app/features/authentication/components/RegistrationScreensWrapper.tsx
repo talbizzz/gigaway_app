@@ -44,7 +44,7 @@ export const RegistrationScreensWrapper = (props: Props) => {
     setRegistrationFlag(modifiedRegistrationFlag, true);
     setRegistrationData(modifiedRegistrationFlag, flagValue);
     handleSubmitScreen(screenName, navigation);
-    if (flagValue === "phoneNumber") {
+    if (screenName === ScreenNames.phoneNumber) {
       setRegistrationCompleted(true);
     }
   };

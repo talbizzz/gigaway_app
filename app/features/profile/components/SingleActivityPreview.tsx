@@ -123,6 +123,7 @@ export const SingleActivityPreview = (props: Props) => {
         </View>
       </View>
       <View style={[styles.content, sharedStyles.paddingHorizontal20]}>
+        <Text style={theme.fontStyles.h4}>{content?.title}</Text>
         <Text style={theme.fontStyles.body}>{content?.description}</Text>
       </View>
       {activityMedias.length > 0 && (

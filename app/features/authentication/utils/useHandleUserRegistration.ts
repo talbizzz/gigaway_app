@@ -1,8 +1,4 @@
-import {
-  browserLocalPersistence,
-  createUserWithEmailAndPassword,
-  setPersistence,
-} from "firebase/auth";
+import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../../firebase";
 import { useMainStore } from "../../../store/mainStore";
 import {
@@ -10,6 +6,7 @@ import {
   getRegistrationData,
 } from "../../../store/registrationSlice";
 import { User } from "../../../types/UserType";
+import { addUserSearchParams } from "./addUserSearchParams";
 import { createNewUser } from "./createNewUser";
 
 export const useHandleUserRegistration = () => {
@@ -21,11 +18,9 @@ export const useHandleUserRegistration = () => {
     // Handle user registration
   }
 
-  const registerUser = async (email: string, pwd: string) => {
+  const registerUser = async (username: string, email: string, pwd: string) => {
     try {
       console.log("Registering user with email:", email);
-      // Set persistence
-      await setPersistence(auth, browserLocalPersistence);
       // Register user
       const data = await createUserWithEmailAndPassword(auth, email, pwd);
       // Save user data
@@ -36,13 +31,14 @@ export const useHandleUserRegistration = () => {
       const user: User = {
         id: data.user.uid,
         type: "artist", // Default type, can be changed later
+        username,
         personalInfo: {
           name: regitsrationData.name,
-          familyName: regitsrationData.familyName,
+          profession: regitsrationData.profession,
           email: email,
           phoneNumber: regitsrationData.phoneNumber,
           birthday: regitsrationData.birthday,
-          location: regitsrationData.location ?? "",
+          location: regitsrationData.location,
         },
         flags: {
           personalInfoCompleted: true,
@@ -51,6 +47,7 @@ export const useHandleUserRegistration = () => {
       };
       console.log("User data to save:", user);
       await createNewUser(user as User);
+      await addUserSearchParams(user as User);
       setUser(user as User);
       setUserId(data.user.uid);
     } catch (error) {

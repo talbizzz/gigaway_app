@@ -6,10 +6,7 @@ import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { JSX } from "react";
 import { HomeScreen } from "../features/home/HomeScreen";
 import { MarketplaceScreen } from "../features/marketplace/MarketplaceScreen";
-import {
-  ProfileScreen,
-  ProfileScreenParams,
-} from "../features/profile/ProfileScreen";
+import { ProfileScreen } from "../features/profile/ProfileScreen";
 import { SearchScreen } from "../features/search/SearchScreen";
 import { TabBarMenu } from "./components/TabBarMenu";
 import { MainStackParams } from "./MainStack";
@@ -17,7 +14,7 @@ import { MainStackParams } from "./MainStack";
 export type TabNavigatorParams = {
   HomeScreen: undefined;
   SearchScreen: undefined;
-  ProfileScreen: ProfileScreenParams;
+  ProfileScreen: undefined;
   MarketplaceScreen: undefined;
   ChatScreen: undefined;
 };

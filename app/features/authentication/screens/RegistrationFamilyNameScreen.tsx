@@ -40,7 +40,7 @@ export const RegistrationFamilyNameScreen = () => {
       nextButtonDisabled={nextButtonDisabled}
     >
       <TextField
-        textToTheCenter
+        autoFocus
         placeholder="Doe"
         value={familyName}
         onChangeText={setFamilyName}

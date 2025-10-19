@@ -47,17 +47,16 @@ export const LoginEmailScreen = () => {
           onChangeText={setEmail}
           placeholder="John@doe.com"
           label="Email"
-          textToTheCenter
           fieldWithBackground
           labelToTheLeft
           keyboardType="email-address"
+          autoCapitalize={"none"}
         />
         <TextField
           value={password}
           onChangeText={setPassword}
           placeholder="**********"
           label="Password"
-          textToTheCenter
           fieldWithBackground
           labelToTheLeft
           secureTextEntry

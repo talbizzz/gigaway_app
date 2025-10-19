@@ -8,12 +8,14 @@ import { hexWithOpacity } from "../../../core/utils/helpers";
 import { AuthenticationStackParams } from "../../../navigation/AuthenticationStack";
 import { colors } from "../../../styles/colors";
 import { textStyles } from "../../../styles/textStyles";
+import { useStyles } from "../../../styles/theme";
 
 export const RegistrationMethodScreen = () => {
   const navigation = useNavigation<NavigationProp<AuthenticationStackParams>>();
   const handleEmailRegistration = () => {
     navigation.navigate("RegistrationEmailScreen");
   };
+  const theme = useStyles();
 
   return (
     <ViewContainer>
@@ -35,24 +37,22 @@ export const RegistrationMethodScreen = () => {
       >
         <View style={styles.backgroundScreen} />
         <View style={styles.innerTopContainer}>
-          <Text style={[textStyles.h1, styles.text]}>Digital Tickets</Text>
+          <Text style={[textStyles.h1, styles.text]}>Gig away</Text>
           <Text style={[textStyles.h2, styles.text]}>
-            Shop, Scan, Save the planet.
+            Connect with artists from everywhere
           </Text>
         </View>
         <View style={styles.innerBottomContainer}>
           <View style={styles.buttonsContainer}>
             <MainButton
               title={"Continue with Google"}
-              color={"white"}
               iconName={"GoogleLogo"}
               bordersRounded
             />
             <MainButton
               title={"Continue with Mail"}
-              color={"white"}
               iconName={"Mail"}
-              iconPrimaryColor={hexWithOpacity(colors.black, 0.5)}
+              iconPrimaryColor={colors.white}
               onPress={handleEmailRegistration}
               bordersRounded
             />

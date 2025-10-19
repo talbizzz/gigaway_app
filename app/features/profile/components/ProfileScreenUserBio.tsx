@@ -10,6 +10,10 @@ export const ProfileScreenUserBio = (props: Props) => {
   const bio = props.bio;
   const theme = useStyles();
 
+  if (!bio) {
+    return null;
+  }
+
   return (
     <View style={[styles.bioContainer]}>
       <Text
@@ -20,8 +24,7 @@ export const ProfileScreenUserBio = (props: Props) => {
           },
         ]}
       >
-        {bio ??
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."}
+        {bio}
       </Text>
     </View>
   );

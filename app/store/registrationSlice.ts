@@ -15,9 +15,10 @@ export type RegistrationState = {
 
 export type RegistrationFlag =
   | "name"
-  | "familyName"
+  | "profession"
   | "birthday"
-  | "phoneNumber";
+  | "phoneNumber"
+  | "location";
 
 const initialState = {
   registrationFlags: {},
@@ -51,3 +52,8 @@ export const getRegistrationCompleted = (state: RegistrationState) =>
   state.registrationCompleted;
 export const getRegistrationData = (state: RegistrationState) =>
   state.registrationData;
+
+export const getRegistrationFlagValue = (
+  state: RegistrationState,
+  flag: RegistrationFlag
+) => state.registrationData[flag];

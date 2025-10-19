@@ -9,7 +9,13 @@ import { MainButton } from "../../core/components/buttons/MainButton";
 import Header from "../../core/components/Header";
 import { useButtonAboveKeyboard } from "../../core/utils/useButtonAboveKeyboard";
 import { MainStackParams } from "../../navigation/MainStack";
+import { useMainStore } from "../../store/mainStore";
+import { getUser } from "../../store/userSlice";
 import { useStyles } from "../../styles/theme";
+import {
+  addUserSearchParams,
+  editUserSearchParams,
+} from "../authentication/utils/addUserSearchParams";
 import { InfoKey } from "./components/EditUserInformation";
 import { UserSingleInfoValueSetter } from "./components/UserSingleInfoValueSetter";
 import { editUserInfo } from "./utils/editUserInfo";
@@ -39,18 +45,24 @@ export const EditUserSingleInfoScreen = (props: Props) => {
 
   const [value, setValue] = useState(initialValue || "");
 
-  const handleEditUserInfo = () => {
-    editUserInfo(userId, key, value);
+  const handleEditUserInfo = async () => {
+    await editUserInfo(userId, key, value);
+    if (key in ["location", "profession"]) {
+      await editUserSearchParams({ ["userInfos." + key]: value }, userId); // Update search params as well
+    }
+    if (key in ["username", "name"]) {
+      const state = useMainStore.getState();
+      const currentUser = getUser(state);
+      if (!currentUser) {
+        console.error("No current user found for updating search params");
+        return;
+      }
+      await addUserSearchParams(currentUser);
+    }
     navigation.goBack();
   };
 
   const mainButtonDisabled = !value || !userId || value === initialValue;
-
-  console.log("Rendering EditUserSingleInfoScreen with:", {
-    key,
-    value,
-    userId,
-  });
 
   return (
     <>

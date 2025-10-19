@@ -4,11 +4,11 @@ export type User = {
   username: string;
   personalInfo: {
     name: string;
+    profession: string;
     email: string;
-    profession?: string;
-    phoneNumber?: string;
-    birthday?: string; // ISO date string
-    location?: Location;
+    phoneNumber: string;
+    birthday: string; // ISO date string
+    location: Location;
   };
   profileDetails?: {
     profilePictureUrl?: string;

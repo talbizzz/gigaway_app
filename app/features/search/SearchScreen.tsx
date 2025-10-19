@@ -2,6 +2,7 @@ import { StyleSheet, View } from "react-native";
 import { Tabs } from "../../core/components/Tabs";
 import { SearchBar } from "../../core/components/textInput/SearchBar";
 import { SVGName } from "../../core/components/ThemeSVG";
+import { SearchResults } from "./components/SearchResults";
 import { useHandleSearchUsers } from "./utils/useHandleSearchUsers";
 
 const tabs: { name: string; iconName: SVGName }[] = [
@@ -12,12 +13,21 @@ const tabs: { name: string; iconName: SVGName }[] = [
 ];
 
 export const SearchScreen = () => {
-  const { searchResults } = useHandleSearchUsers("Azi");
-  console.log("Search results:", searchResults);
+  const { searchResults, searchText, setSearchText, handleResultPress } =
+    useHandleSearchUsers();
+
   return (
     <View style={styles.container}>
-      <SearchBar placeholder="Search activities, users, tags..." />
+      <SearchBar
+        placeholder="Search activities, users, gigs..."
+        value={searchText}
+        onChangeText={setSearchText}
+      />
       <Tabs tabs={tabs} />
+      <SearchResults
+        searchResults={searchResults}
+        onResultPress={handleResultPress}
+      />
     </View>
   );
 };

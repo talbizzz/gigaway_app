@@ -5,16 +5,18 @@ import { LoginEmailScreen } from "../features/authentication/screens/LoginEmailS
 import { LoginMethodScreen } from "../features/authentication/screens/LoginMethodScreen";
 import { RegistrationBirthdayScreen } from "../features/authentication/screens/RegistrationBirthdayScreen";
 import { RegistrationEmailScreen } from "../features/authentication/screens/RegistrationEmailScreen";
-import { RegistrationFamilyNameScreen } from "../features/authentication/screens/RegistrationFamilyNameScreen";
+import { RegistrationLocationScreen } from "../features/authentication/screens/RegistrationLocationScreen";
 import { RegistrationMethodScreen } from "../features/authentication/screens/RegistrationMethodScreen";
 import { RegistrationNameScreen } from "../features/authentication/screens/RegistrationNameScreen";
 import { RegistrationPhoneNumberScreen } from "../features/authentication/screens/RegistrationPhoneNumberScreen";
+import { RegistrationProfessionScreen } from "../features/authentication/screens/RegistrationProfessionScreen";
 
 export type AuthenticationStackParams = {
   RegistrationNameScreen: undefined;
-  RegistrationFamilyNameScreen: undefined;
+  RegistrationProfessionScreen: undefined;
   RegistrationBirthdayScreen: undefined;
   RegistrationPhoneNumberScreen: undefined;
+  RegistrationLocationScreen: undefined;
   RegistrationMethodScreen: undefined;
   RegistrationEmailScreen: undefined;
   AppWelcomeScreen: undefined;
@@ -46,8 +48,8 @@ export const AuthenticationStack = () => {
         component={RegistrationNameScreen}
       />
       <Stack.Screen
-        name="RegistrationFamilyNameScreen"
-        component={RegistrationFamilyNameScreen}
+        name="RegistrationProfessionScreen"
+        component={RegistrationProfessionScreen}
       />
       <Stack.Screen
         name="RegistrationBirthdayScreen"
@@ -56,6 +58,10 @@ export const AuthenticationStack = () => {
       <Stack.Screen
         name="RegistrationPhoneNumberScreen"
         component={RegistrationPhoneNumberScreen}
+      />
+      <Stack.Screen
+        name="RegistrationLocationScreen"
+        component={RegistrationLocationScreen}
       />
       <Stack.Screen
         name="RegistrationMethodScreen"

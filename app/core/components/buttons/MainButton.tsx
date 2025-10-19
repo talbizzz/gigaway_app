@@ -62,7 +62,6 @@ export const MainButton = (props: MainButtonProps) => {
                   primaryColor={props.iconPrimaryColor}
                   secondaryColor={props.iconSecondaryColor}
                   size={24}
-                  disabled
                 />
               )}
               <Text

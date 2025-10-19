@@ -1,11 +1,9 @@
 import React, { ForwardedRef, useState } from "react";
 import {
   KeyboardTypeOptions,
-  NativeSyntheticEvent,
   StyleSheet,
   Text,
   TextInput,
-  TextInputFocusEventData,
   TextInputProps,
   View,
   ViewStyle,
@@ -34,6 +32,7 @@ export type TextFieldProps = {
   fieldWithBackground?: boolean;
   backgroundColor?: string;
   disabled?: boolean;
+  returnKeyType?: "done" | "go" | "next" | "search" | "send" | "default";
 } & TextInputProps;
 
 export type keyboardType = KeyboardTypeOptions | undefined;
@@ -47,15 +46,16 @@ export const TextField = React.forwardRef(
         setSecure(!secure);
       }
     };
-    const handleFocus = (e: NativeSyntheticEvent<TextInputFocusEventData>) => {
+    const handleFocus = (e: any) => {
       setFocused(true);
       props.onFocus?.(e);
     };
-    const handleBlur = (e: NativeSyntheticEvent<TextInputFocusEventData>) => {
+    const handleBlur = (e: any) => {
       setFocused(false);
       props.onBlur?.(e);
     };
     const removeUnderline = props.removeUnderline || props.fieldWithBackground;
+
     return (
       <View
         style={[
@@ -112,7 +112,7 @@ export const TextField = React.forwardRef(
                 props.onChangeText(text);
               }
             }}
-            returnKeyType="done"
+            returnKeyType={"none"}
             ref={ref}
             onSubmitEditing={props.onSubmitEditing}
           />

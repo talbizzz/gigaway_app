@@ -1,17 +1,17 @@
 import { StyleSheet, Text, View } from "react-native";
 import { hexWithOpacity } from "../../../core/utils/helpers";
-import { useMainStore } from "../../../store/mainStore";
-import {
-  getUserFullName,
-  getUserLocation,
-  getUserProfession,
-} from "../../../store/userSlice";
 import { useStyles } from "../../../styles/theme";
+import { User } from "../../../types/UserType";
 
-export const ProfileScreenUserIntro = () => {
-  const userFullName = useMainStore(getUserFullName);
-  const profession = useMainStore(getUserProfession);
-  const location = useMainStore(getUserLocation);
+type Props = {
+  user: User;
+};
+
+export const ProfileScreenUserIntro = (props: Props) => {
+  const { user } = props;
+  const userFullName = user.personalInfo?.name;
+  const profession = user.personalInfo?.profession;
+  const location = user.personalInfo?.location;
 
   const theme = useStyles();
 

@@ -1,12 +1,11 @@
 import { City, Country } from "country-state-city";
 import { useState } from "react";
+import { Location } from "../../../types/UserType";
 import { DropdownInput } from "./DropdownInput";
 
 type Props = {
-  onSelectionChange?: (
-    option: { country: string; city: string } | undefined
-  ) => void;
-  selectedValue?: string;
+  onSelectionChange?: (option: Location | undefined) => void;
+  selectedValue?: Location;
   fieldRequired?: boolean;
 };
 
@@ -16,8 +15,12 @@ export const allCountries = Country.getAllCountries().map((c) => ({
 }));
 
 export const CountryCitySelectorDropDown = (props: Props) => {
-  const [country, setCountry] = useState<string | undefined>(undefined);
-  const [city, setCity] = useState<string | undefined>(undefined);
+  const [country, setCountry] = useState<string | undefined>(
+    props.selectedValue?.country
+  );
+  const [city, setCity] = useState<string | undefined>(
+    props.selectedValue?.city
+  );
 
   const allCities = country
     ? City.getCitiesOfCountry(country)?.map((c) => ({

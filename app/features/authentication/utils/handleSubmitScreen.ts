@@ -3,9 +3,10 @@ import { AuthenticationStackParams } from "../../../navigation/AuthenticationSta
 
 export enum ScreenNames {
   name = "RegistrationNameScreen",
-  familyName = "RegistrationFamilyNameScreen",
+  profession = "RegistrationProfessionScreen",
   birthday = "RegistrationBirthdayScreen",
   phoneNumber = "RegistrationPhoneNumberScreen",
+  location = "RegistrationLocationScreen",
   email = "RegistrationEmailScreen",
   registrationMethodScreen = "RegistrationMethodScreen",
 }
@@ -16,15 +17,20 @@ export const handleSubmitScreen = (
 ) => {
   switch (screenName) {
     case ScreenNames.name:
-      navigation.navigate(ScreenNames.familyName);
+      navigation.navigate(ScreenNames.profession);
       break;
-    case ScreenNames.familyName:
+    case ScreenNames.profession:
       navigation.navigate(ScreenNames.birthday);
       break;
     case ScreenNames.birthday:
       navigation.navigate(ScreenNames.phoneNumber);
       break;
     case ScreenNames.phoneNumber:
+      console.log("navigating to location");
+      navigation.navigate(ScreenNames.location);
+      break;
+    case ScreenNames.location:
+      console.log("navigating to email");
       navigation.navigate(ScreenNames.email);
       break;
     default:

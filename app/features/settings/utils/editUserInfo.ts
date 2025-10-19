@@ -28,13 +28,7 @@ export const editUserInfo = async (
         ].includes(key)
       ? { [`personalInfo.${key}`]: key === "location" ? location : value }
       : {
-          [`profileDetails.${
-            key === "website"
-              ? "websiteUrl"
-              : key === "links"
-              ? "socialLinks"
-              : key
-          }`]: value,
+          [`profileDetails.${key === "website" ? "websiteUrl" : key}`]: value,
         };
 
   console.log("Editing user with:", { changeObject, userId });
